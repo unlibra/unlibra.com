@@ -11,6 +11,7 @@ import FaviconGenerator from "@/tools/favicon-generator/favicon-generator";
 import { toolMessages } from "@/tools/messages";
 import PasswordGenerator from "@/tools/password-generator/password-generator";
 import SvgOptimizer from "@/tools/svg-optimizer/svg-optimizer";
+import XIconPreview from "@/tools/x-icon-preview/x-icon-preview";
 
 interface Props {
   lang: Locale;
@@ -28,6 +29,7 @@ const widths: Record<ToolId, string> = {
   "favicon-generator": "max-w-screen-lg",
   "svg-optimizer": "max-w-screen-lg",
   "password-generator": "max-w-screen-sm",
+  "x-icon-preview": "max-w-screen-lg",
 };
 
 const webApplication = {
@@ -97,6 +99,7 @@ const webApplication = {
       {tool === "password-generator" && (
         <PasswordGenerator client:load locale={lang} />
       )}
+      {tool === "x-icon-preview" && <XIconPreview client:load locale={lang} />}
     </div>
   </main>
 </BaseLayout>

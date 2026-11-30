@@ -134,6 +134,11 @@ I made it because I wanted a black one too: my other endgame.`,
       summary:
         "Generates strong passwords with the length and character types you choose. It can also leave out characters that are easy to confuse.",
     },
+    "x-icon-preview": {
+      title: "X Icon Preview",
+      summary:
+        "Crop and check your X profile picture before you change it. See how it looks on your profile and in the timeline, in light and dark.",
+    },
     "mururu-blink-lipsync": {
       title: "Mururu Blink & LipSync",
       summary:

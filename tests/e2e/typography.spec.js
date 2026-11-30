@@ -22,7 +22,12 @@ import {
   revealHeaderControl,
 } from "./helpers.js";
 
-const TOOLS = ["favicon-generator", "svg-optimizer", "password-generator"];
+const TOOLS = [
+  "favicon-generator",
+  "svg-optimizer",
+  "password-generator",
+  "x-icon-preview",
+];
 
 /** The text under `selector` that breaks the rule, as readable lines. */
 const typographyErrors = (page, selector = "body") =>
@@ -35,6 +40,8 @@ const typographyErrors = (page, selector = "body") =>
       ...root.querySelectorAll("*"),
     ])) {
       if (element.closest("svg, script, style, template")) continue;
+      // DESIGN.md 9.5: the copy of X keeps X's sizes.
+      if (element.closest("[data-x-copy]")) continue;
       const texts = [...element.childNodes].filter(
         (node) => node.nodeType === Node.TEXT_NODE && node.textContent.trim(),
       );

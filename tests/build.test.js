@@ -128,7 +128,12 @@ test("A6: sitemap lists the top page, privacy, credits, donate, Just HEX, Apps, 
   );
   // @astrojs/sitemap 3.7.4+ writes the origin-only URL with "/", which is
   // the same resource as the canonical URL without it.
-  const tools = ["favicon-generator", "password-generator", "svg-optimizer"];
+  const tools = [
+    "favicon-generator",
+    "password-generator",
+    "svg-optimizer",
+    "x-icon-preview",
+  ];
   const japanese = [
     "/",
     "/credits",

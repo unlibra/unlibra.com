@@ -40,6 +40,11 @@ export default {
       description:
         "無料の強力なパスワード生成ツール。文字数、大文字・小文字・数字・記号を自由に組み合わせて、セキュアなパスワードを作成。\n紛らわしい文字の除外にも対応し、ブラウザ完結で安全です。",
     },
+    "x-icon-preview": {
+      name: "Xアイコンプレビュー",
+      description:
+        "Xのアイコンを、変える前に切り抜いて確かめられる無料ツール。拡大縮小と位置を調整し、プロフィールとタイムラインでの見え方をライト・ダークの両方で確認できます。\n400×400pxのPNGで保存でき、画像はブラウザの外に送信されません。",
+    },
   },
   passwordGenerator: {
     selectCharacterTypes: "文字種を選択してください",
@@ -90,6 +95,54 @@ export default {
       selectSize:
         "favicon.icoを選択した場合、少なくとも1つのサイズを選択してください",
       generateFailed: "ファビコンの生成に失敗しました",
+    },
+  },
+  xIconPreview: {
+    uploadHint:
+      "PNG, JPG, WEBPなど画像ファイルをアップロードできます (最大10MB)",
+    adjust: "位置と大きさ",
+    editorLabel: "アイコンの切り抜き範囲",
+    editorHint:
+      "ドラッグで移動、ホイールやピンチで拡大縮小できます。矢印キーで移動、+と-のキーで拡大縮小もできます。",
+    editorPlaceholder: {
+      line1: "画像を選択すると",
+      line2: "ここで位置と大きさを調整できます",
+    },
+    zoom: "拡大",
+    move: "移動",
+    moveUp: "上へ移動",
+    moveDown: "下へ移動",
+    moveLeft: "左へ移動",
+    moveRight: "右へ移動",
+    reset: "元に戻す",
+    downloadHint: "400×400pxのPNGで保存します",
+    theme: "表示",
+    light: "ライト",
+    dark: "ダーク",
+    profile: "プロフィール",
+    timeline: "タイムライン",
+    profileAlt: "Xのプロフィールでの見え方",
+    timelineAlt: "Xのタイムラインでの見え方",
+    dummy: {
+      name: "あなたの名前",
+      handle: "your_id",
+      bio: "アイコンを新しくしました。",
+      joined: "2020年1月からXを利用しています",
+      following: "フォロー中",
+      followers: "フォロワー",
+      mention: "@ポスト",
+      follow: "フォロー",
+      tabPosts: "ポスト",
+      tabReplies: "返信",
+      tabMedia: "メディア",
+      post1: "新しいアイコンにしました。",
+      post1Time: "1時間",
+      post2: "見え方を確かめてから変えると安心。",
+      post2Time: "3時間",
+    },
+    errors: {
+      imageLoadFailed: "画像の読み込みに失敗しました",
+      saveFailed: "画像の保存に失敗しました",
     },
   },
   svgOptimizer: {

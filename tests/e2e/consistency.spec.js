@@ -12,7 +12,12 @@ import {
   toolUrl,
 } from "./helpers.js";
 
-const TOOLS = ["favicon-generator", "svg-optimizer", "password-generator"];
+const TOOLS = [
+  "favicon-generator",
+  "svg-optimizer",
+  "password-generator",
+  "x-icon-preview",
+];
 const TOOL_PAGES = LOCALES.flatMap((locale) =>
   TOOLS.map((tool) => toolUrl(locale, tool)),
 );
@@ -123,7 +128,10 @@ const boldTexts = (page) =>
     [...document.querySelectorAll("body *")]
       .filter(
         (e) =>
-          !e.closest("svg, script, style, template, [data-logotype]") &&
+          // DESIGN.md 9.5: the copy of X keeps X's weights.
+          !e.closest(
+            "svg, script, style, template, [data-logotype], [data-x-copy]",
+          ) &&
           [...e.childNodes].some(
             (n) => n.nodeType === Node.TEXT_NODE && n.textContent.trim(),
           ) &&

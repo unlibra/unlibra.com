@@ -17,7 +17,7 @@ for (const lang of ["ja", "en"]) {
       page.locator("#apps-web").locator("xpath=..").locator("[data-work]"),
     ).toHaveCount(2);
     await expect(page.locator('main [data-card="featured"]')).toHaveCount(0);
-    await expect(cards).toHaveCount(5);
+    await expect(cards).toHaveCount(6);
     expect(
       await cards.evaluateAll((items) =>
         items.map((item) => item.getAttribute("data-work")),
@@ -28,6 +28,7 @@ for (const lang of ["ja", "en"]) {
       "svg-optimizer",
       "favicon-generator",
       "password-generator",
+      "x-icon-preview",
     ]);
     const prefix = lang === "ja" ? "" : "/en";
     for (const [app, path] of [
@@ -41,6 +42,7 @@ for (const lang of ["ja", "en"]) {
       "svg-optimizer",
       "favicon-generator",
       "password-generator",
+      "x-icon-preview",
     ]) {
       await expect(
         page.locator(`[data-work="${tool}"] [data-work-link]`).first(),

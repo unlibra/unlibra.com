@@ -168,6 +168,12 @@ export const works: Work[] = [
     link: toolPath("password-generator", "ja"),
   },
   {
+    id: "x-icon-preview",
+    category: "apps",
+    image: toolIcons["x-icon-preview"],
+    link: toolPath("x-icon-preview", "ja"),
+  },
+  {
     id: "mururu-blink-lipsync",
     category: "vr-3d",
     image: mururuBlinkLipsyncImg,

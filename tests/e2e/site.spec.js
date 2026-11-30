@@ -15,7 +15,12 @@ import {
   revealHeaderControl,
 } from "./helpers.js";
 
-const TOOLS = ["favicon-generator", "svg-optimizer", "password-generator"];
+const TOOLS = [
+  "favicon-generator",
+  "svg-optimizer",
+  "password-generator",
+  "x-icon-preview",
+];
 /** The pages in both languages, by their Japanese path. */
 const BILINGUAL = [
   "/",

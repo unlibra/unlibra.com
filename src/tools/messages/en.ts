@@ -45,6 +45,11 @@ const en: ToolMessages = {
       description:
         "A free tool that generates strong passwords. Choose the length and any combination of uppercase and lowercase letters, numbers and symbols to create a secure password.\nIt can also leave out characters that are easy to confuse, and it runs entirely in your browser, so it is safe.",
     },
+    "x-icon-preview": {
+      name: "X Icon Preview",
+      description:
+        "A free tool that lets you crop and check your X profile picture before you change it. Zoom and move the image, and see how it looks on your profile and in the timeline, in both light and dark.\nIt saves a 400×400px PNG, and your image never leaves your browser.",
+    },
   },
   passwordGenerator: {
     selectCharacterTypes: "Select Character Types",
@@ -95,6 +100,53 @@ const en: ToolMessages = {
       selectSize:
         "If favicon.ico is selected, please choose at least one size.",
       generateFailed: "Failed to generate favicon.",
+    },
+  },
+  xIconPreview: {
+    uploadHint: "Upload a PNG, JPG, WEBP or other image (max 10MB).",
+    adjust: "Position and Size",
+    editorLabel: "Crop area of the icon",
+    editorHint:
+      "Drag to move, and scroll or pinch to zoom. You can also move with the arrow keys and zoom with the + and - keys.",
+    editorPlaceholder: {
+      line1: "Select an image",
+      line2: "to adjust its position and size here.",
+    },
+    zoom: "Zoom",
+    move: "Move",
+    moveUp: "Move up",
+    moveDown: "Move down",
+    moveLeft: "Move left",
+    moveRight: "Move right",
+    reset: "Reset",
+    downloadHint: "Saves a 400×400px PNG.",
+    theme: "Theme",
+    light: "Light",
+    dark: "Dark",
+    profile: "Profile",
+    timeline: "Timeline",
+    profileAlt: "How it looks on an X profile",
+    timelineAlt: "How it looks in the X timeline",
+    dummy: {
+      name: "Your Name",
+      handle: "your_id",
+      bio: "New profile picture!",
+      joined: "Joined January 2020",
+      following: "Following",
+      followers: "Followers",
+      mention: "Mention",
+      follow: "Follow",
+      tabPosts: "Posts",
+      tabReplies: "Replies",
+      tabMedia: "Media",
+      post1: "Changed my profile picture.",
+      post1Time: "1h",
+      post2: "Checking how it looks before changing it.",
+      post2Time: "3h",
+    },
+    errors: {
+      imageLoadFailed: "Failed to load the image.",
+      saveFailed: "Failed to save the image.",
     },
   },
   svgOptimizer: {

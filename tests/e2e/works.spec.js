@@ -100,8 +100,8 @@ test.describe("detail dialog", () => {
     const cards = page.locator("article[data-work]");
     // 13 since ui-revise8 4 (@i18n-tiny/react), 12 since remove-tw-palette,
     // 13 with Just HEX, 14 with the cover of DIY Keyboards, 16 with xoyo and
-    // xoyo plus, 17 with the swatch book.
-    await expect(cards).toHaveCount(17);
+    // xoyo plus, 17 with the swatch book, 18 with the X icon preview.
+    await expect(cards).toHaveCount(18);
     for (const article of await cards.all()) {
       const id = await article.getAttribute("data-work");
       // The cover and prototypes open their photo alone (their own test
@@ -765,8 +765,9 @@ test.describe("ui-revise3 3, ui-revise4 2: the cards", () => {
     await openAll(page);
     const actions = page.locator("[data-work-action]");
     // 14 since ui-revise8 4 (@i18n-tiny/react: npm and the documentation),
-    // 13 since remove-tw-palette, 14 with Just HEX, 15 with the swatch book.
-    await expect(actions).toHaveCount(15);
+    // 13 since remove-tw-palette, 14 with Just HEX, 15 with the swatch book,
+    // 16 with the X icon preview.
+    await expect(actions).toHaveCount(16);
     for (const action of await actions.all()) {
       await expect(action.locator("svg")).toHaveAttribute(
         "data-icon",
@@ -835,11 +836,12 @@ test.describe("ui-revise3 3, ui-revise4 2: the cards", () => {
     // Every action is in front of the title link's overlay.
     const actions = page.locator("[data-work-action]");
     // 14 since ui-revise8 4 (@i18n-tiny/react: npm and the documentation),
-    // 13 since remove-tw-palette, 14 with Just HEX, 15 with the swatch book.
-    await expect(actions).toHaveCount(15);
+    // 13 since remove-tw-palette, 14 with Just HEX, 15 with the swatch book,
+    // 16 with the X icon preview.
+    await expect(actions).toHaveCount(16);
     await expect(page.locator("#apps [data-work-action]")).toHaveText(
-      // Just HEX, the swatch book and the 3 tools.
-      Array(5).fill("アプリを開く"),
+      // Just HEX, the swatch book and the 4 tools.
+      Array(6).fill("アプリを開く"),
     );
     await expect(page.locator("#vr-3d [data-work-action]")).toHaveText([
       "BOOTH で見る",
@@ -1042,10 +1044,11 @@ test.describe("ui-revise5: the cards and the sections", () => {
               }),
             ),
           );
-        // 16 cards and their images (13 since ui-revise8 4, 12 since
+        // 18 cards and their images (13 since ui-revise8 4, 12 since
         // remove-tw-palette, 13 with Just HEX, 14 with the cover of DIY
-        // Keyboards, 16 with xoyo and xoyo plus, 17 with the swatch book).
-        expect(lines.length).toBe(34);
+        // Keyboards, 16 with xoyo and xoyo plus, 17 with the swatch book, 18
+        // with the X icon preview).
+        expect(lines.length).toBe(36);
         for (const { work, border, shadow, outline } of lines) {
           expect(border, work).toEqual(["0px", "0px", "0px", "0px"]);
           expect(shadow, work).toBe("none");
@@ -1153,8 +1156,8 @@ test.describe("ui-revise5 (parent): text contrast on the cards", () => {
       const cards = await page.locator("article[data-work]").all();
       // 13 since ui-revise8 4 (@i18n-tiny/react), 12 since remove-tw-palette,
       // 13 with Just HEX, 14 with the cover of DIY Keyboards, 16 with xoyo and
-      // xoyo plus, 17 with the swatch book.
-      expect(cards.length).toBe(17);
+      // xoyo plus, 17 with the swatch book, 18 with the X icon preview.
+      expect(cards.length).toBe(18);
       for (const item of cards) {
         await page.mouse.move(0, 0);
         await item.scrollIntoViewIfNeeded();
@@ -1242,9 +1245,10 @@ test.describe("ui-revise6 2: the summaries of Libraries and Apps", () => {
           };
         }),
       );
-    // 4 Libraries (ui-revise8 4) and 3 Apps (remove-tw-palette). The large
+    // 4 Libraries (ui-revise8 4) and 4 Apps (3 since remove-tw-palette, 4
+    // with the X icon preview). The large
     // cards of Just HEX and the swatch book are not counted (just-hex JH-14).
-    expect(summaries.length).toBe(7);
+    expect(summaries.length).toBe(8);
     for (const { id, lines } of summaries) {
       expect(lines, id).toBeGreaterThanOrEqual(2);
       expect(lines, id).toBeLessThanOrEqual(3);

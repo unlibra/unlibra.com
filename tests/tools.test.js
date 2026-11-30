@@ -23,7 +23,12 @@ const attr = (tag, name) => tag.match(new RegExp(`${name}="([^"]*)"`))?.[1];
 const hrefs = (html) =>
   [...html.matchAll(/<a\s[^>]*>/g)].map((m) => attr(m[0], "href"));
 
-const TOOLS = ["favicon-generator", "svg-optimizer", "password-generator"];
+const TOOLS = [
+  "favicon-generator",
+  "svg-optimizer",
+  "password-generator",
+  "x-icon-preview",
+];
 const messages = { ja, en };
 const prefix = { ja: "", en: "/en" };
 const other = { ja: "en", en: "ja" };
@@ -32,7 +37,7 @@ const other = { ja: "en", en: "ja" };
 const pathOf = (lang, tool) => `${prefix[lang]}/apps/${tool}`;
 const fileOf = (path) => `${path.slice(1)}/index.html`;
 
-/** The six tool pages as { lang, tool, path }. */
+/** The eight tool pages as { lang, tool, path }. */
 const pages = ["ja", "en"].flatMap((lang) =>
   TOOLS.map((tool) => ({
     lang,
@@ -51,8 +56,8 @@ const jsonLd = (html) =>
     ),
   ].map((m) => JSON.parse(m[1]));
 
-test("E2: the six tool pages exist with lang, canonical and hreflang", () => {
-  assert.equal(pages.length, 6);
+test("E2: the eight tool pages exist with lang, canonical and hreflang", () => {
+  assert.equal(pages.length, 8);
   for (const { lang, tool, path } of pages) {
     const html = readDist(fileOf(path));
     assert.match(html, new RegExp(`<html[^>]*lang="${lang}"`), path);

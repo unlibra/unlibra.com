@@ -53,7 +53,12 @@ const PHOTO_ONLY = [
   "mira-zero",
 ];
 // Display order (ui-revise14: SVG Optimizer first).
-const TOOLS = ["svg-optimizer", "favicon-generator", "password-generator"];
+const TOOLS = [
+  "svg-optimizer",
+  "favicon-generator",
+  "password-generator",
+  "x-icon-preview",
+];
 /**
  * The Apps in order: Just HEX (at /hex, the large card) first, the swatch
  * book (opening on its Japanese colors) next, then the tools.
@@ -266,8 +271,10 @@ test("ui-revise4 2, ui-revise6 2: the Apps cards have the former tool site's nam
   };
   for (const card of cardsOf(sectionOf("apps"))) {
     const work = attr(card, "data-work");
-    // Just HEX and the swatch book are new (not from the former tool site).
-    if (work === "just-hex" || work === "color-palettes") continue;
+    // Just HEX, the swatch book and the X icon preview are new (not from
+    // the former tool site).
+    if (["just-hex", "color-palettes", "x-icon-preview"].includes(work))
+      continue;
     const [name, description] = liblab[work];
     const title = card.match(/<span id="work-[^"]+-name">([^<]*)<\/span>/)[1];
     assert.equal(title, name, work);
@@ -611,8 +618,8 @@ test("ui-revise2 3, ui-revise4 2: the DIY Keyboards cards with a description ope
   const cards = cardsOf(top);
   // 13 since ui-revise8 4 (@i18n-tiny/react), 12 since remove-tw-palette,
   // 13 with Just HEX, 14 with the cover of DIY Keyboards, 16 with xoyo and
-  // xoyo plus, 17 with the swatch book.
-  assert.equal(cards.length, 17, "self-check of the work count");
+  // xoyo plus, 17 with the swatch book, 18 with the X icon preview.
+  assert.equal(cards.length, 18, "self-check of the work count");
   const keyboards = new Set(
     cardsOf(sectionOf("keyboards")).map((card) => attr(card, "data-work")),
   );
@@ -847,8 +854,8 @@ test("ui-revise4 2, ui-revise5 2, 6, ui-revise7 8': the actions have the up-righ
     if (more) assert.doesNotMatch(more[0], /<svg/, `${work}: more`);
   }
   // 4 Libraries since ui-revise8 4, 3 Apps since remove-tw-palette, 4 with
-  // Just HEX, 5 with the swatch book.
-  assert.equal(links, 4 * 2 + 5 + 2, "self-check: the number of actions");
+  // Just HEX, 5 with the swatch book, 6 with the X icon preview.
+  assert.equal(links, 4 * 2 + 6 + 2, "self-check: the number of actions");
 });
 
 test("ui-revise3 3: the photo cards and the list items share the title, summary, link, radius and focus classes", async () => {
