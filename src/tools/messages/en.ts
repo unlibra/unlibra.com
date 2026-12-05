@@ -123,7 +123,6 @@ const en: ToolMessages = {
     dummy: {
       name: "Rei Tadano",
       handle: "sample",
-      bio: "A tool to check how your icon looks on X before you change it.",
       joined: "Joined January 2020",
       following: "Following",
       followers: "Followers",

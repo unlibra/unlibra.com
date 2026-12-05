@@ -118,7 +118,6 @@ export default {
     dummy: {
       name: "唯野れい",
       handle: "sample",
-      bio: "アイコンを変える前に、Xでの見え方を確かめるツールです。",
       joined: "2020年1月からXを利用しています",
       following: "フォロー中",
       followers: "フォロワー",
