@@ -41,7 +41,7 @@ for (const locale of LOCALES) {
 
       const file = await download(page, downloadButton(page));
       // The chosen file's name and the time of saving (MMDDhhmmss).
-      expect(file.name).toMatch(/^wide-x-icon-d{10}.png$/);
+      expect(file.name).toMatch(/^wide-x-icon-\d{10}\.png$/);
       // The middle 300×300 of the image, scaled to 400: the red square
       // spans 100–300.
       const center = await readPng(file.buffer, 200, 200);

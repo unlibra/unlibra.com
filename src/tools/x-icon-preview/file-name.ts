@@ -1,5 +1,5 @@
 /** Characters a file name may not have on Windows, and control characters. */
-const UNSAFE = /[\/:*?"<>|\u0000-\u001f]/g;
+const UNSAFE = /[\\/:*?"<>|\u0000-\u001f]/g;
 
 /** The longest part of the name taken from the chosen file. */
 const MAX_BASE_LENGTH = 50;
