@@ -78,7 +78,7 @@ function Screen({
         aria-label={label}
         // The site's type checks leave this copy of X out (DESIGN.md 9.5).
         data-x-copy
-        className="overflow-hidden rounded-lg border border-gray-200 bg-(--xp-bg) text-[15px]/5 text-(--xp-text) dark:border-gray-700"
+        className="overflow-hidden rounded-lg border border-gray-200 bg-(--xp-bg) text-[15px]/5 text-(--xp-text) max-sm:rounded-none max-sm:border-x-0 dark:border-gray-700"
         style={{ ...themes[theme], fontFamily: X_FONT } as CSSProperties}
       >
         {children}
@@ -164,13 +164,14 @@ export function ProfilePreview({
       label={t.profileAlt}
       overlay={
         // Over the icon: 1px of border, 16px of padding, and the icon's
-        // upper half over the 3:1 header.
+        // upper half over the 3:1 header. On phones the copy has no side
+        // borders.
         <button
           type="button"
           aria-label={t.chooseImage}
           title={t.chooseImage}
           onClick={onAvatarClick}
-          className="group focus-visible:outline-primary absolute top-[calc(1px+(100cqw-2px)/3-var(--avatar)/2)] left-[17px] flex size-(--avatar) cursor-pointer items-center justify-center rounded-full outline-hidden focus-visible:outline-2 focus-visible:outline-offset-2"
+          className="group focus-visible:outline-primary absolute top-[calc(1px+(100cqw-2px)/3-var(--avatar)/2)] left-[17px] flex size-(--avatar) cursor-pointer items-center justify-center rounded-full outline-hidden focus-visible:outline-2 focus-visible:outline-offset-2 max-sm:top-[calc(1px+100cqw/3-var(--avatar)/2)] max-sm:left-4"
         >
           <span className="flex size-full items-center justify-center rounded-full text-white transition-colors group-hover:bg-black/40 group-focus-visible:bg-black/40">
             <IconPhoto className="size-[30%] opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100" />

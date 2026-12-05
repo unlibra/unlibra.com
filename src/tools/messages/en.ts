@@ -100,11 +100,11 @@ const en: ToolMessages = {
   xIconPreview: {
     title: "X Icon Preview",
     description:
-      "A free tool to choose the image for your X icon and see how it looks on your profile and in your posts, in light and dark. Adjust the position and size, and save it as a 400×400px PNG. Your image never leaves your browser.",
+      "A free tool to choose the image for your X icon and see how it looks on your profile and in the timeline, in light and dark. Adjust the position and size, and save it as an image you can upload to X as is. Your image is never sent anywhere.",
     lead: [
       "An icon preview with no limits. As many times as you like.",
       "Choose the image you want as your icon, and see how it looks on your profile and in the timeline.",
-      "Once the position and size look right, save it as a 400×400px PNG that you can upload to X as is.",
+      "Once the position and size look right, save it as an image you can upload to X as is.",
     ],
     editorHeading: "Crop",
     previewHeading: "How it looks on X",

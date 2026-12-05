@@ -280,7 +280,11 @@ function XIconPreview({ sample }: { sample: Picture }) {
           </div>
         </section>
 
-        <section aria-labelledby={previewHeadingId} className="relative">
+        {/* On phones the preview runs to the screen's edges, as X does. */}
+        <section
+          aria-labelledby={previewHeadingId}
+          className="relative max-sm:-mx-4"
+        >
           <h2 id={previewHeadingId} className="sr-only">
             {t.previewHeading}
           </h2>
