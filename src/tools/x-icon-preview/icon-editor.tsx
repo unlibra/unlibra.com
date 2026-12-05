@@ -19,8 +19,11 @@ const KEY_STEP = 0.01;
 const KEY_STEP_LARGE = 0.05;
 /** Zoom factor of one + or - key press. */
 const KEY_ZOOM = 1.1;
-/** Zoom per pixel of wheel scrolling. */
-const WHEEL_ZOOM = 0.002;
+/**
+ * Zoom per pixel of wheel scrolling: about 5% for one notch of a mouse
+ * wheel (100px).
+ */
+const WHEEL_ZOOM = 0.0005;
 
 /**
  * Where the frame sits in the editor, in percent of the editor's side, the
@@ -73,20 +76,11 @@ export function IconEditor({
     const frame = frameRef.current;
     const editor = frame?.parentElement;
     if (!editor) return;
+    // Around the frame's center, wherever the pointer is.
     const onWheel = (e: WheelEvent) => {
       e.preventDefault();
-      const rect = frame.getBoundingClientRect();
-      const anchor = {
-        x: (e.clientX - rect.left) / rect.width,
-        y: (e.clientY - rect.top) / rect.height,
-      };
       setCrop((c) =>
-        zoomCrop(
-          imageSize,
-          c,
-          c.zoom * Math.exp(-e.deltaY * WHEEL_ZOOM),
-          anchor,
-        ),
+        zoomCrop(imageSize, c, c.zoom * Math.exp(-e.deltaY * WHEEL_ZOOM)),
       );
     };
     editor.addEventListener("wheel", onWheel, { passive: false });

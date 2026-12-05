@@ -87,6 +87,25 @@ for (const locale of LOCALES) {
       expect((await readPng(file.buffer, 200, 200)).pixel).toEqual(RED);
     });
 
+    test("the wheel zooms around the frame's center, in small steps", async ({
+      page,
+    }) => {
+      await chooseFile(page, await wideImage());
+      const slider = page.getByRole("slider", { name: m.zoom, exact: true });
+      // Over the editor's top-left corner, not its center.
+      const box = await editor(page).boundingBox();
+      await page.mouse.move(box.x + 10, box.y + 10);
+      // One notch of a mouse wheel: 5%.
+      await page.mouse.wheel(0, -100);
+      await expect(slider).toHaveValue("105");
+      // Far in: the middle stays in the middle, red all around it.
+      await page.mouse.wheel(0, -2900);
+      await expect(slider).toHaveValue("448");
+      const file = await download(page, downloadButton(page));
+      expect((await readPng(file.buffer, 200, 200)).pixel).toEqual(RED);
+      expect((await readPng(file.buffer, 30, 30)).pixel).toEqual(RED);
+    });
+
     test("an image dropped on the page is chosen", async ({ page }) => {
       await dropFile(page, await wideImage(), t.common.dropToUpload);
       await expect(downloadButton(page)).toBeEnabled();
