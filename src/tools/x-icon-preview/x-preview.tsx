@@ -51,10 +51,11 @@ const X_FONT =
   '"Segoe UI", Meiryo, system-ui, -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif';
 
 /**
- * The profile avatar's side, on X: a quarter of the column, 48px to 136px.
- * The copy and the button over it both use it.
+ * The profile avatar's side, border included, on x.com: a quarter of the
+ * column, 48px to 136px. On phones 88px (80px of image), as X's iPhone app
+ * draws it. The copy and the button over it both use it.
  */
-const AVATAR = "[--avatar:clamp(48px,25cqw,136px)]";
+const AVATAR = "[--avatar:clamp(48px,25cqw,136px)] max-sm:[--avatar:88px]";
 
 /**
  * The frame of the preview: X's colors and font, read as one image. The
