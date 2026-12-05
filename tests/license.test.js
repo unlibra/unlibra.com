@@ -260,7 +260,7 @@ test("the sample icon made with another party's icon maker is excluded by sectio
   }
   // The page uses the file from there.
   assert.match(
-    read("src/components/apps/ToolPage.astro"),
+    read("src/components/pages/XIconPreviewPage.astro"),
     /from "@\/assets\/tools\/third-party\/x-icon-preview-sample\.webp"/,
   );
 });

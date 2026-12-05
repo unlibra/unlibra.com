@@ -48,12 +48,7 @@ const isThemeInit = (body) =>
 
 test("the build has the pages this test suite expects", () => {
   // Guards against the checks below passing on an empty page list.
-  const tools = [
-    "favicon-generator",
-    "password-generator",
-    "svg-optimizer",
-    "x-icon-preview",
-  ];
+  const tools = ["favicon-generator", "password-generator", "svg-optimizer"];
   // Every named color has a page (/colors/<slug>) in both languages.
   const colors = JSON.parse(
     readFileSync(join(root, "src/data/palettes/world.json"), "utf8"),
@@ -79,11 +74,13 @@ test("the build has the pages this test suite expects", () => {
       "en/credits/index.html",
       "en/donate/index.html",
       "en/hex/index.html",
+      "en/x-icon-preview/index.html",
       "en/index.html",
       "en/apps/index.html",
       ...palettes.map((palette) => `en/palette/${palette}/index.html`),
       ...tools.map((tool) => `en/apps/${tool}/index.html`),
       "hex/index.html",
+      "x-icon-preview/index.html",
       "index.html",
       "apps/index.html",
       ...tools.map((tool) => `apps/${tool}/index.html`),

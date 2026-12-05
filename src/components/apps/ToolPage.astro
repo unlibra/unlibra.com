@@ -1,5 +1,4 @@
 ---
-import xIconSample from "@/assets/tools/third-party/x-icon-preview-sample.webp";
 import Breadcrumb from "@/components/ui/Breadcrumb.astro";
 import { serializeJsonLd } from "@/components/ui/json-ld";
 import BaseLayout from "@/layouts/BaseLayout.astro";
@@ -12,7 +11,6 @@ import FaviconGenerator from "@/tools/favicon-generator/favicon-generator";
 import { toolMessages } from "@/tools/messages";
 import PasswordGenerator from "@/tools/password-generator/password-generator";
 import SvgOptimizer from "@/tools/svg-optimizer/svg-optimizer";
-import XIconPreview from "@/tools/x-icon-preview/x-icon-preview";
 
 interface Props {
   lang: Locale;
@@ -30,7 +28,6 @@ const widths: Record<ToolId, string> = {
   "favicon-generator": "max-w-screen-lg",
   "svg-optimizer": "max-w-screen-lg",
   "password-generator": "max-w-screen-sm",
-  "x-icon-preview": "max-w-screen-lg",
 };
 
 const webApplication = {
@@ -99,16 +96,6 @@ const webApplication = {
       {tool === "svg-optimizer" && <SvgOptimizer client:load locale={lang} />}
       {tool === "password-generator" && (
         <PasswordGenerator client:load locale={lang} />
-      )}
-      {tool === "x-icon-preview" && (
-        <XIconPreview
-          client:load
-          locale={lang}
-          sample={{
-            src: xIconSample.src,
-            size: { width: xIconSample.width, height: xIconSample.height },
-          }}
-        />
       )}
     </div>
   </main>

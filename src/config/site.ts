@@ -62,6 +62,8 @@ export const paths = {
   /** The color swatch book: palettes are /palette/<id>, named colors /colors/<slug>. */
   palette: "/palette",
   colors: "/colors",
+  /** The X icon preview. */
+  xIconPreview: "/x-icon-preview",
 } as const satisfies Record<string, SitePath>;
 
 /**

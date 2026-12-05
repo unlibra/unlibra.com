@@ -12,6 +12,7 @@ import npmImg from "@/assets/npm.svg";
 import pypiImg from "@/assets/pypi.svg";
 import justHexIcon from "@/assets/tools/just-hex.svg";
 import colorPalettesIcon from "@/assets/tools/color-palettes.svg";
+import xIconPreviewIcon from "@/assets/tools/x-icon-preview.svg";
 import { paths, type SitePath } from "@/config/site";
 import { toolIcons, toolPath } from "@/config/tools";
 import type messages from "@/messages/ja";
@@ -150,6 +151,12 @@ export const works: Work[] = [
     featured: true,
   },
   {
+    id: "x-icon-preview",
+    category: "apps",
+    image: xIconPreviewIcon,
+    link: paths.xIconPreview,
+  },
+  {
     id: "svg-optimizer",
     category: "apps",
     image: toolIcons["svg-optimizer"],
@@ -166,12 +173,6 @@ export const works: Work[] = [
     category: "apps",
     image: toolIcons["password-generator"],
     link: toolPath("password-generator", "ja"),
-  },
-  {
-    id: "x-icon-preview",
-    category: "apps",
-    image: toolIcons["x-icon-preview"],
-    link: toolPath("x-icon-preview", "ja"),
   },
   {
     id: "mururu-blink-lipsync",

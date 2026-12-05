@@ -12,12 +12,7 @@ import {
   toolUrl,
 } from "./helpers.js";
 
-const TOOLS = [
-  "favicon-generator",
-  "svg-optimizer",
-  "password-generator",
-  "x-icon-preview",
-];
+const TOOLS = ["favicon-generator", "svg-optimizer", "password-generator"];
 const TOOL_PAGES = LOCALES.flatMap((locale) =>
   TOOLS.map((tool) => toolUrl(locale, tool)),
 );
@@ -28,6 +23,8 @@ const PAGES = [
   "/en/apps",
   ...TOOL_PAGES,
   "/hex",
+  "/x-icon-preview",
+  "/en/x-icon-preview",
   ...MARKDOWN_PAGES,
 ];
 // Just HEX is an art piece, not a tool: its title is larger (the user's

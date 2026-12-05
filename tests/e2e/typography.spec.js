@@ -22,12 +22,7 @@ import {
   revealHeaderControl,
 } from "./helpers.js";
 
-const TOOLS = [
-  "favicon-generator",
-  "svg-optimizer",
-  "password-generator",
-  "x-icon-preview",
-];
+const TOOLS = ["favicon-generator", "svg-optimizer", "password-generator"];
 
 /** The text under `selector` that breaks the rule, as readable lines. */
 const typographyErrors = (page, selector = "body") =>
@@ -118,6 +113,13 @@ for (const width of [375, 1280]) {
           expect(await typographyErrors(page)).toEqual([]);
         });
       }
+    }
+
+    for (const path of ["/x-icon-preview", "/en/x-icon-preview"]) {
+      test(path, async ({ page }) => {
+        await open(page, path);
+        expect(await typographyErrors(page)).toEqual([]);
+      });
     }
 
     test("the SVG Optimizer and the Favicon Generator with a file", async ({

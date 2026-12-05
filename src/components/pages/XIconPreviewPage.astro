@@ -1,0 +1,72 @@
+---
+// The X icon preview (/x-icon-preview, /en/x-icon-preview): a page of its
+// own at the site's root, as Just HEX and the swatch book, not a tool under
+// /apps. It has no breadcrumb and no tool sections: the title, one line on
+// what it is for, and the editor beside the preview.
+import xIconSample from "@/assets/tools/third-party/x-icon-preview-sample.webp";
+import { serializeJsonLd } from "@/components/ui/json-ld";
+import type { Locale } from "@/config/locales";
+import { profile } from "@/config/profile";
+import { absoluteUrl, localizedPath, paths, site } from "@/config/site";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { toolMessages } from "@/tools/messages";
+import XIconPreview from "@/tools/x-icon-preview/x-icon-preview";
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = toolMessages[lang].xIconPreview;
+
+const webApplication = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  name: t.title,
+  description: t.description,
+  url: absoluteUrl(localizedPath(paths.xIconPreview, lang)),
+  applicationCategory: "DesignApplication",
+  operatingSystem: "Any",
+  browserRequirements: "Requires JavaScript. Requires HTML5.",
+  offers: {
+    "@type": "Offer",
+    price: "0",
+    priceCurrency: "JPY",
+  },
+  author: {
+    "@type": "Person",
+    name: profile.name,
+  },
+  inLanguage: lang === "ja" ? "ja-JP" : "en-US",
+};
+---
+
+<BaseLayout
+  lang={lang}
+  title={`${t.title} - ${site.title}`}
+  description={t.description}
+  canonical={true}
+  pagePath={paths.xIconPreview}
+>
+  <script
+    type="application/ld+json"
+    is:inline
+    set:html={serializeJsonLd(webApplication)}
+  />
+  <main class="mx-auto w-full max-w-6xl px-4 pt-10 pb-16 sm:px-6 sm:pt-14 lg:px-8">
+    <div class="mb-10 space-y-3 text-center sm:mb-14">
+      <h1 class="text-[1.75rem]/11 font-semibold">{t.title}</h1>
+      <p class="leading-7 text-gray-600 [word-break:auto-phrase] dark:text-gray-400">
+        {t.lead}
+      </p>
+    </div>
+    <XIconPreview
+      client:load
+      locale={lang}
+      sample={{
+        src: xIconSample.src,
+        size: { width: xIconSample.width, height: xIconSample.height },
+      }}
+    />
+  </main>
+</BaseLayout>

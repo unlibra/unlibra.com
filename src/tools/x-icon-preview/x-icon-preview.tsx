@@ -1,3 +1,5 @@
+import "@/components/ui/slider.css";
+
 import {
   useCallback,
   useEffect,
@@ -5,22 +7,20 @@ import {
   useRef,
   useState,
   type ChangeEvent,
-  type ReactNode,
+  type CSSProperties,
 } from "react";
 
 import { FullPageDropZone } from "@/components/ui/full-page-drop-zone";
 import {
-  IconArrowDown,
-  IconArrowLeft,
-  IconArrowRight,
-  IconArrowUp,
+  IconMinus,
+  IconMoon,
+  IconPhoto,
   IconPlus,
   IconRefresh,
   IconShieldCheck,
+  IconSun,
 } from "@/components/ui/icons";
-import { Slider } from "@/components/ui/slider";
 import { useToast } from "@/components/ui/toast";
-import { TogglePill } from "@/components/ui/toggle-pill";
 import { useIsDark } from "@/components/ui/use-is-dark";
 import { useMessages } from "@/tools/i18n";
 import { validateImageFile } from "@/tools/lib/file";
@@ -32,14 +32,7 @@ import {
 import type { ToolLocale } from "@/tools/messages";
 import { ToolRoot } from "@/tools/tool-root";
 
-import {
-  MAX_ZOOM,
-  MIN_ZOOM,
-  initialCrop,
-  moveCrop,
-  zoomCrop,
-  type Crop,
-} from "./crop";
+import { MAX_ZOOM, MIN_ZOOM, initialCrop, zoomCrop, type Crop } from "./crop";
 import type { Picture } from "./cropped-image";
 import { IconEditor } from "./icon-editor";
 import { renderIcon } from "./render";
@@ -49,8 +42,8 @@ const ACCEPTED_IMAGE_TYPES =
   "image/png, image/jpeg, image/webp, image/svg+xml, image/gif, image/avif, image/tiff, image/bmp";
 const HEIC_TYPES = "image/heic, image/heif";
 
-/** Frame units moved by one press of a move button. */
-const BUTTON_STEP = 0.02;
+/** Zoom factor of one press of the zoom buttons. */
+const BUTTON_ZOOM = 1.25;
 
 const DOWNLOAD_NAME = "x-icon.png";
 
@@ -63,7 +56,15 @@ const TEXT_FIELD =
   "dark:bg-atom-one-dark-light focus-within:ring-primary flex items-center gap-1 rounded-lg border border-gray-300 bg-white px-3 py-2 text-base transition-colors focus-within:border-transparent focus-within:ring-2 dark:border-gray-600";
 const TEXT_INPUT = "min-w-0 flex-1 bg-transparent outline-hidden";
 
-/** Island entry: the tool body of the X icon preview page. */
+/** A 44px round button with an icon only (its name in aria-label). */
+const ICON_BUTTON =
+  "focus-visible:outline-primary flex size-11 shrink-0 items-center justify-center rounded-full text-gray-600 outline-hidden transition-colors hover:bg-gray-100 hover:text-gray-900 focus-visible:outline-2 disabled:opacity-40 disabled:hover:bg-transparent dark:text-gray-400 dark:hover:bg-white/10 dark:hover:text-white";
+
+/** The two buttons under the editor, 48px high and side by side. */
+const ACTION_BUTTON =
+  "flex h-12 items-center justify-center gap-2 rounded-full px-4 text-base whitespace-nowrap font-medium outline-hidden transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
+
+/** Island entry: the X icon preview, below the page's title. */
 export default function XIconPreviewIsland({
   locale,
   sample,
@@ -94,6 +95,8 @@ function XIconPreview({ sample }: { sample: Picture }) {
   const [chosenTheme, setChosenTheme] = useState<XTheme | null>(null);
   const [name, setName] = useState(t.dummy.name);
   const [handle, setHandle] = useState(t.dummy.handle);
+  const editorHeadingId = useId();
+  const previewHeadingId = useId();
   const nameId = useId();
   const handleId = useId();
   const [isSaving, setIsSaving] = useState(false);
@@ -145,15 +148,13 @@ function XIconPreview({ sample }: { sample: Picture }) {
     (e: ChangeEvent<HTMLInputElement>) => {
       const file = e.target.files?.[0];
       if (file) handleFileSelect(file);
-      // The same file can be chosen again after a reset.
+      // The same file can be chosen again.
       e.target.value = "";
     },
     [handleFileSelect],
   );
 
-  const move = (dx: number, dy: number) => {
-    setCrop((c) => moveCrop(imageSize, c, dx, dy));
-  };
+  const zoomTo = (zoom: number) => setCrop((c) => zoomCrop(imageSize, c, zoom));
 
   const handleDownload = useCallback(async () => {
     if (!loaded) return;
@@ -171,160 +172,183 @@ function XIconPreview({ sample }: { sample: Picture }) {
   const accept = isHeicSupport
     ? `${ACCEPTED_IMAGE_TYPES}, ${HEIC_TYPES}`
     : ACCEPTED_IMAGE_TYPES;
+  const zoomPercent = Math.round(crop.zoom * 100);
+  const fill = ((crop.zoom - MIN_ZOOM) / (MAX_ZOOM - MIN_ZOOM)) * 100;
 
   return (
     <FullPageDropZone onFileDrop={handleFileSelect} accept={accept}>
-      <div className="mb-8 flex flex-col gap-12 lg:flex-row">
-        <div className="flex-1 space-y-8">
-          <div className="space-y-2">
-            <h2 className="block text-base font-semibold">
-              {common.selectImage}
-            </h2>
-            <input
-              ref={fileInputRef}
-              type="file"
-              accept={accept}
-              onChange={handleInputChange}
-              className="hidden"
-            />
+      <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,24rem)_minmax(0,1fr)] lg:gap-16">
+        <section
+          aria-labelledby={editorHeadingId}
+          className="mx-auto w-full max-w-sm space-y-6 lg:sticky lg:top-24"
+        >
+          <h2 id={editorHeadingId} className="sr-only">
+            {t.editorHeading}
+          </h2>
+          <IconEditor picture={picture} crop={crop} setCrop={setCrop} />
+
+          <div className="flex items-center gap-1">
             <button
               type="button"
-              onClick={() => fileInputRef.current?.click()}
-              className="bg-primary hover:bg-primary-dark focus-visible:outline-primary flex items-center gap-2 rounded-lg px-4 py-2.5 text-base font-medium text-white outline-hidden transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
+              aria-label={t.zoomOut}
+              title={t.zoomOut}
+              disabled={crop.zoom <= MIN_ZOOM}
+              onClick={() => zoomTo(crop.zoom / BUTTON_ZOOM)}
+              className={ICON_BUTTON}
             >
-              <IconPlus className="size-5 stroke-2" />
-              {common.selectImage}
+              <IconMinus className="size-5" />
             </button>
-            <p className="text-sm leading-6 text-gray-600 dark:text-gray-400">
-              {t.uploadHint}
-              <br />
-              {common.dragDropAnywhere}
-            </p>
-            <div className="flex items-center gap-3 rounded-lg border border-sky-200 bg-sky-50 px-4 py-3 dark:border-sky-950 dark:bg-sky-950">
-              <IconShieldCheck className="size-5 shrink-0" />
-              <div className="text-sm leading-6">{common.privacyNotice}</div>
-            </div>
-          </div>
-
-          <div className="space-y-4">
-            <h2 className="text-base font-semibold">{t.adjust}</h2>
-            <IconEditor picture={picture} crop={crop} setCrop={setCrop} />
-            <Slider
-              label={t.zoom}
-              value={Math.round(crop.zoom * 100)}
+            <input
+              type="range"
+              aria-label={t.zoom}
+              aria-valuetext={`${zoomPercent}%`}
               min={MIN_ZOOM * 100}
               max={MAX_ZOOM * 100}
-              unit="%"
-              onChange={(percent) =>
-                setCrop((c) => zoomCrop(imageSize, c, percent / 100))
+              value={zoomPercent}
+              onChange={(e) => zoomTo(Number(e.target.value) / 100)}
+              // The track is drawn in slider.css from these.
+              style={
+                {
+                  "--slider-fill": `${fill}%`,
+                  "--slider-track": isDark
+                    ? "rgb(75, 85, 99)"
+                    : "rgb(226, 232, 240)",
+                } as CSSProperties
               }
+              className="ui-slider h-11 min-w-0 flex-1 cursor-pointer appearance-none bg-transparent outline-hidden"
             />
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="mr-2 text-base font-medium">{t.move}</span>
-              <MoveButton
-                label={t.moveLeft}
-                onClick={() => move(-BUTTON_STEP, 0)}
-              >
-                <IconArrowLeft className="size-5" />
-              </MoveButton>
-              <MoveButton
-                label={t.moveUp}
-                onClick={() => move(0, -BUTTON_STEP)}
-              >
-                <IconArrowUp className="size-5" />
-              </MoveButton>
-              <MoveButton
-                label={t.moveDown}
-                onClick={() => move(0, BUTTON_STEP)}
-              >
-                <IconArrowDown className="size-5" />
-              </MoveButton>
-              <MoveButton
-                label={t.moveRight}
-                onClick={() => move(BUTTON_STEP, 0)}
-              >
-                <IconArrowRight className="size-5" />
-              </MoveButton>
-              <button
-                type="button"
-                onClick={() => setCrop(initialCrop(imageSize))}
-                className="focus-visible:outline-primary ml-auto flex h-11 items-center gap-2 rounded-lg px-3 text-base font-medium outline-hidden transition-colors hover:bg-gray-100 focus-visible:outline-2 dark:hover:bg-gray-700"
-              >
-                <IconRefresh className="size-5" />
-                {t.reset}
-              </button>
-            </div>
-          </div>
-
-          <div className="flex flex-col items-center gap-2">
             <button
               type="button"
-              onClick={handleDownload}
-              disabled={!loaded || isSaving}
-              className="dark:disabled:bg-atom-one-dark-light rounded-full bg-amber-500 px-8 py-3 font-medium text-white outline-hidden transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500 enabled:hover:bg-amber-600 disabled:bg-gray-300 disabled:text-gray-500 dark:bg-amber-600 dark:enabled:hover:bg-amber-500"
+              aria-label={t.zoomIn}
+              title={t.zoomIn}
+              disabled={crop.zoom >= MAX_ZOOM}
+              onClick={() => zoomTo(crop.zoom * BUTTON_ZOOM)}
+              className={ICON_BUTTON}
             >
-              {common.download}
+              <IconPlus className="size-5" />
             </button>
-            <p className="text-sm leading-6 text-gray-600 dark:text-gray-400">
-              {t.downloadHint}
+            <button
+              type="button"
+              aria-label={t.reset}
+              title={t.reset}
+              onClick={() => setCrop(initialCrop(imageSize))}
+              className={ICON_BUTTON}
+            >
+              <IconRefresh className="size-5" />
+            </button>
+          </div>
+
+          <div className="space-y-3">
+            <div className="flex gap-3">
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept={accept}
+                onChange={handleInputChange}
+                className="hidden"
+              />
+              <button
+                type="button"
+                onClick={() => fileInputRef.current?.click()}
+                className={`${ACTION_BUTTON} flex-[3] ${
+                  loaded
+                    ? "border border-gray-300 hover:bg-gray-100 dark:border-gray-600 dark:hover:bg-white/10"
+                    : "bg-primary hover:bg-primary-dark text-white"
+                }`}
+              >
+                <IconPhoto className="size-5" />
+                {t.chooseImage}
+              </button>
+              <button
+                type="button"
+                onClick={handleDownload}
+                disabled={!loaded || isSaving}
+                className={`${ACTION_BUTTON} bg-primary enabled:hover:bg-primary-dark flex-[2] text-white disabled:bg-gray-200 disabled:text-gray-500 dark:disabled:bg-gray-700 dark:disabled:text-gray-400`}
+              >
+                {t.save}
+              </button>
+            </div>
+            <p className="text-center text-sm leading-6 text-gray-600 dark:text-gray-400">
+              {loaded ? t.saveNote : t.sampleNote}
             </p>
           </div>
-        </div>
+        </section>
 
-        <div className="flex-1 space-y-6">
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <h2 className="text-base font-semibold">{common.preview}</h2>
-            <div role="group" aria-label={t.theme} className="flex gap-2">
-              {(["light", "dark"] as const).map((value) => (
-                <TogglePill
-                  key={value}
-                  pressed={theme === value}
-                  onClick={() => setChosenTheme(value)}
+        <section aria-labelledby={previewHeadingId} className="space-y-6">
+          <div className="flex flex-wrap items-end gap-4">
+            <h2 id={previewHeadingId} className="sr-only">
+              {t.previewHeading}
+            </h2>
+            <div className="grid min-w-0 flex-1 basis-72 grid-cols-2 gap-3">
+              <div className="min-w-0 space-y-1.5">
+                <label
+                  htmlFor={nameId}
+                  className="block text-sm leading-6 text-gray-600 dark:text-gray-400"
                 >
-                  {t[value]}
-                </TogglePill>
-              ))}
-            </div>
-          </div>
-          <div className="grid gap-4 sm:grid-cols-2">
-            <div className="space-y-2">
-              <label htmlFor={nameId} className="block text-base font-medium">
-                {t.name}
-              </label>
-              <span className={TEXT_FIELD}>
-                <input
-                  id={nameId}
-                  type="text"
-                  value={name}
-                  maxLength={NAME_MAX_LENGTH}
-                  onChange={(e) => setName(e.target.value)}
-                  className={TEXT_INPUT}
-                />
-              </span>
-            </div>
-            <div className="space-y-2">
-              <label htmlFor={handleId} className="block text-base font-medium">
-                {t.handle}
-              </label>
-              <span className={TEXT_FIELD}>
-                <span
-                  aria-hidden="true"
-                  className="text-gray-600 dark:text-gray-400"
-                >
-                  @
+                  {t.nameLabel}
+                </label>
+                <span className={TEXT_FIELD}>
+                  <input
+                    id={nameId}
+                    type="text"
+                    value={name}
+                    maxLength={NAME_MAX_LENGTH}
+                    onChange={(e) => setName(e.target.value)}
+                    className={TEXT_INPUT}
+                  />
                 </span>
-                <input
-                  id={handleId}
-                  type="text"
-                  value={handle}
-                  maxLength={HANDLE_MAX_LENGTH}
-                  autoCapitalize="none"
-                  autoComplete="off"
-                  spellCheck={false}
-                  onChange={(e) => setHandle(e.target.value)}
-                  className={TEXT_INPUT}
-                />
-              </span>
+              </div>
+              <div className="min-w-0 space-y-1.5">
+                <label
+                  htmlFor={handleId}
+                  className="block text-sm leading-6 text-gray-600 dark:text-gray-400"
+                >
+                  {t.handleLabel}
+                </label>
+                <span className={TEXT_FIELD}>
+                  <span
+                    aria-hidden="true"
+                    className="text-gray-600 dark:text-gray-400"
+                  >
+                    @
+                  </span>
+                  <input
+                    id={handleId}
+                    type="text"
+                    value={handle}
+                    maxLength={HANDLE_MAX_LENGTH}
+                    autoCapitalize="none"
+                    autoComplete="off"
+                    spellCheck={false}
+                    onChange={(e) => setHandle(e.target.value)}
+                    className={TEXT_INPUT}
+                  />
+                </span>
+              </div>
+            </div>
+            <div
+              role="group"
+              aria-label={t.theme}
+              className="flex rounded-full bg-gray-100 p-1 dark:bg-white/10"
+            >
+              {(
+                [
+                  ["light", IconSun],
+                  ["dark", IconMoon],
+                ] as const
+              ).map(([value, Icon]) => (
+                <button
+                  key={value}
+                  type="button"
+                  aria-pressed={theme === value}
+                  aria-label={t[value]}
+                  title={t[value]}
+                  onClick={() => setChosenTheme(value)}
+                  className="focus-visible:outline-primary flex size-11 items-center justify-center rounded-full text-gray-600 outline-hidden transition-colors hover:text-gray-900 focus-visible:outline-2 aria-pressed:bg-white aria-pressed:text-gray-900 aria-pressed:shadow-sm dark:text-gray-400 dark:hover:text-white dark:aria-pressed:bg-gray-700 dark:aria-pressed:text-white"
+                >
+                  <Icon className="size-5" />
+                </button>
+              ))}
             </div>
           </div>
           <ProfilePreview
@@ -334,30 +358,12 @@ function XIconPreview({ sample }: { sample: Picture }) {
             name={name}
             handle={handle}
           />
-        </div>
+          <p className="flex items-center justify-center gap-2 text-sm leading-6 text-gray-600 dark:text-gray-400">
+            <IconShieldCheck className="size-4 shrink-0" />
+            {t.privacy}
+          </p>
+        </section>
       </div>
     </FullPageDropZone>
-  );
-}
-
-function MoveButton({
-  label,
-  onClick,
-  children,
-}: {
-  label: string;
-  onClick: () => void;
-  children: ReactNode;
-}) {
-  return (
-    <button
-      type="button"
-      aria-label={label}
-      title={label}
-      onClick={onClick}
-      className="focus-visible:outline-primary flex size-11 items-center justify-center rounded-lg bg-gray-200 outline-hidden transition-colors hover:bg-gray-300 focus-visible:outline-2 focus-visible:outline-offset-2 dark:bg-gray-700 dark:hover:bg-gray-600"
-    >
-      {children}
-    </button>
   );
 }

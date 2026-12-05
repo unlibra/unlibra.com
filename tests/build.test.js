@@ -90,6 +90,7 @@ test("A3: the English pages are under /en, the Japanese ones without a prefix", 
     "hex",
     "index.html",
     "palette",
+    "x-icon-preview",
   ]);
   assert.equal(existsSync(join(dist, "en", "privacy")), false);
   const sitemap = readDist("sitemap-0.xml");
@@ -128,17 +129,13 @@ test("A6: sitemap lists the top page, privacy, credits, donate, Just HEX, Apps, 
   );
   // @astrojs/sitemap 3.7.4+ writes the origin-only URL with "/", which is
   // the same resource as the canonical URL without it.
-  const tools = [
-    "favicon-generator",
-    "password-generator",
-    "svg-optimizer",
-    "x-icon-preview",
-  ];
+  const tools = ["favicon-generator", "password-generator", "svg-optimizer"];
   const japanese = [
     "/",
     "/credits",
     "/donate",
     "/hex",
+    "/x-icon-preview",
     "/apps",
     ...tools.map((tool) => `/apps/${tool}`),
   ];

@@ -9,7 +9,6 @@ import {
   open,
   pngFile,
   readPng,
-  toolUrl,
 } from "./helpers.js";
 
 /** 600×300, transparent, with a red square at x 225–375, y 75–225. */
@@ -24,11 +23,12 @@ for (const locale of LOCALES) {
 
   test.describe(`X icon preview (${locale.lang})`, () => {
     test.beforeEach(async ({ page }) => {
-      await open(page, toolUrl(locale, "x-icon-preview"));
+      // A page of its own at the root, not a tool under /apps.
+      await open(page, `${locale.prefix}/x-icon-preview`);
     });
 
     const downloadButton = (page) =>
-      page.getByRole("button", { name: t.common.download, exact: true });
+      page.getByRole("button", { name: m.save, exact: true });
     const editor = (page) =>
       page.getByRole("application", { name: m.editorLabel });
 
@@ -51,9 +51,7 @@ for (const locale of LOCALES) {
       expect((await readPng(file.buffer, 50, 200)).pixel).toEqual(CLEAR);
     });
 
-    test("moving with the keys and buttons changes the saved part", async ({
-      page,
-    }) => {
+    test("moving and zooming change the saved part", async ({ page }) => {
       await chooseFile(page, await wideImage());
       // To the right edge: the frame shows x 0–300, the red square 300–400.
       await editor(page).focus();
@@ -69,10 +67,18 @@ for (const locale of LOCALES) {
       file = await download(page, downloadButton(page));
       expect((await readPng(file.buffer, 30, 30)).pixel).toEqual(RED);
 
-      // Moving is limited to the image: the buttons stop at the edge.
-      await page.getByRole("button", { name: m.reset, exact: true }).click();
-      const up = page.getByRole("button", { name: m.moveUp, exact: true });
-      await up.click();
+      // The zoom buttons: zoomed out to the start, the middle square again.
+      const zoomOut = page.getByRole("button", {
+        name: m.zoomOut,
+        exact: true,
+      });
+      while (await zoomOut.isEnabled()) await zoomOut.click();
+      file = await download(page, downloadButton(page));
+      expect((await readPng(file.buffer, 50, 200)).pixel).toEqual(CLEAR);
+
+      // Moving is limited to the image: up stops at the edge.
+      await editor(page).focus();
+      await page.keyboard.press("Shift+ArrowUp");
       file = await download(page, downloadButton(page));
       expect((await readPng(file.buffer, 200, 200)).pixel).toEqual(RED);
     });
@@ -106,8 +112,8 @@ for (const locale of LOCALES) {
       page,
     }) => {
       const profile = page.getByRole("img", { name: m.profileAlt });
-      const name = page.getByLabel(m.name, { exact: true });
-      const handle = page.getByLabel(m.handle, { exact: true });
+      const name = page.getByLabel(m.nameLabel, { exact: true });
+      const handle = page.getByLabel(m.handleLabel, { exact: true });
       await expect(name).toHaveValue(m.dummy.name);
       await expect(handle).toHaveValue(m.dummy.handle);
       // X's limits: 50 characters for a name, 15 for a username.

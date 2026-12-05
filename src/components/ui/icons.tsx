@@ -23,6 +23,7 @@ import {
   IconHeart as Heart,
   IconInfoCircle as InfoCircle,
   IconMessageCircle as MessageCircle,
+  IconMinus as Minus,
   IconMoon as Moon,
   IconPhoto as Photo,
   IconPin as Pin,
@@ -67,6 +68,7 @@ export const IconFilePlus = decorative(FilePlus);
 export const IconHeart = decorative(Heart);
 export const IconInfoCircle = decorative(InfoCircle);
 export const IconMessageCircle = decorative(MessageCircle);
+export const IconMinus = decorative(Minus);
 export const IconMoon = decorative(Moon);
 export const IconPhoto = decorative(Photo);
 export const IconPin = decorative(Pin);

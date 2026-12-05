@@ -40,11 +40,6 @@ export default {
       description:
         "無料の強力なパスワード生成ツール。文字数、大文字・小文字・数字・記号を自由に組み合わせて、セキュアなパスワードを作成。\n紛らわしい文字の除外にも対応し、ブラウザ完結で安全です。",
     },
-    "x-icon-preview": {
-      name: "Xアイコンプレビュー",
-      description:
-        "Xのアイコンを、変える前に切り抜いて確かめられる無料ツール。拡大縮小と位置を調整し、プロフィールとポストでの見え方をライト・ダークの両方で確認できます。\n400×400pxのPNGで保存でき、画像はブラウザの外に送信されません。",
-    },
   },
   passwordGenerator: {
     selectCharacterTypes: "文字種を選択してください",
@@ -98,26 +93,30 @@ export default {
     },
   },
   xIconPreview: {
-    uploadHint:
-      "PNG, JPG, WEBPなど画像ファイルをアップロードできます (最大10MB)",
-    adjust: "位置と大きさ",
+    title: "Xアイコンプレビュー",
+    description:
+      "Xのアイコンを、変える前に切り抜いて確かめられる無料ツール。プロフィールとポストでの見え方をライト・ダークで確認し、400×400pxのPNGで保存できます。画像はブラウザの外に送信されません。",
+    lead: "アイコンを変える前に、Xでの見え方を確かめる。",
+    editorHeading: "切り抜き",
+    previewHeading: "Xでの見え方",
     editorLabel: "アイコンの切り抜き範囲",
     editorHint:
-      "ドラッグで移動、ホイールやピンチで拡大縮小できます。矢印キーで移動、+と-のキーで拡大縮小もできます。",
-    zoom: "拡大",
-    move: "移動",
-    moveUp: "上へ移動",
-    moveDown: "下へ移動",
-    moveLeft: "左へ移動",
-    moveRight: "右へ移動",
+      "ドラッグで移動、ホイールやピンチで拡大縮小。矢印キーと+・-のキーでも動かせます。",
+    zoom: "拡大率",
+    zoomIn: "拡大",
+    zoomOut: "縮小",
     reset: "元に戻す",
-    downloadHint: "400×400pxのPNGで保存します",
-    theme: "表示",
+    chooseImage: "画像を選ぶ",
+    save: "保存",
+    sampleNote: "サンプルの画像です。自分の画像を選ぶと保存できます。",
+    saveNote: "400×400pxのPNGで保存します。",
+    privacy: "画像はブラウザの外に送信されません。",
+    theme: "Xの表示",
     light: "ライト",
     dark: "ダーク",
     profileAlt: "Xのプロフィールでの見え方",
-    name: "名前",
-    handle: "ユーザー名",
+    nameLabel: "名前",
+    handleLabel: "ユーザー名",
     dummy: {
       name: "唯野れい",
       handle: "sample",

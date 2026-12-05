@@ -16,8 +16,6 @@ if (!existsSync(join(dist, "_redirects"))) {
 }
 
 const TOOLS = ["favicon-generator", "svg-optimizer", "password-generator"];
-/** Tools added after the move: they have no former URL. */
-const NEW_TOOLS = ["x-icon-preview"];
 
 /**
  * Former URLs and their new URLs (P1-4 for the sitemap).
@@ -224,7 +222,7 @@ test("ui-revise3 4: the result does not depend on the order of the dynamic rules
     .filter((path) => /^\/apps\/[^/]+$/.test(path))
     .map((path) => path.slice("/apps/".length))
     .sort();
-  assert.deepEqual(toolPages, [...TOOLS, ...NEW_TOOLS].sort());
+  assert.deepEqual(toolPages, [...TOOLS].sort());
   // Paths a dynamic rule may see: the former tool URLs with and without the
   // slash, an unknown tool, and a deeper path.
   const paths = [...TOOLS, "iromide", "no-such-tool", "a/b"].flatMap((tool) =>

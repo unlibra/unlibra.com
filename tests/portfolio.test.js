@@ -53,20 +53,19 @@ const PHOTO_ONLY = [
   "mira-zero",
 ];
 // Display order (ui-revise14: SVG Optimizer first).
-const TOOLS = [
-  "svg-optimizer",
-  "favicon-generator",
-  "password-generator",
-  "x-icon-preview",
-];
+const TOOLS = ["svg-optimizer", "favicon-generator", "password-generator"];
 /**
  * The Apps in order: Just HEX (at /hex, the large card) first, the swatch
- * book (opening on its Japanese colors) next, then the tools.
+ * book (opening on its Japanese colors) next, the X icon preview (at
+ * /x-icon-preview), then the tools.
  */
-const APPS = ["just-hex", "color-palettes", ...TOOLS];
+const APPS = ["just-hex", "color-palettes", "x-icon-preview", ...TOOLS];
 const appPath = (app) =>
-  ({ "just-hex": "/hex", "color-palettes": "/palette/japanese" })[app] ??
-  `/apps/${app}`;
+  ({
+    "just-hex": "/hex",
+    "color-palettes": "/palette/japanese",
+    "x-icon-preview": "/x-icon-preview",
+  })[app] ?? `/apps/${app}`;
 
 /** The arrow since ui-revise7 8' (a path of Tabler Icons "arrow-up-right"). */
 const ARROW = 'd="M17 7l-10 10"';
