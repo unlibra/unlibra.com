@@ -109,8 +109,6 @@ export default {
     chooseImage: "画像を選ぶ",
     save: "保存",
     privacy: "画像は外部に送信されません。",
-    history: "履歴",
-    historyItem: "履歴 {n}",
     theme: "Xの表示",
     light: "ライト",
     dark: "ダーク",

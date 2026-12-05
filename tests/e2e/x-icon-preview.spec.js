@@ -31,10 +31,6 @@ for (const locale of LOCALES) {
     const url = `${locale.prefix}/x-icon-preview`;
     const downloadButton = (page) =>
       page.getByRole("button", { name: m.save, exact: true });
-    /** The history's buttons: "履歴 1", "History 1" and so on. */
-    const historyName = new RegExp(
-      `^${m.historyItem.replace("{n}", String.raw`\d+`)}$`,
-    );
     const editor = (page) =>
       page.getByRole("application", { name: m.editorLabel });
 
@@ -57,22 +53,8 @@ for (const locale of LOCALES) {
       expect((await readPng(file.buffer, 50, 200)).pixel).toEqual(CLEAR);
     });
 
-    test("moving and zooming change the saved part; the history brings back an earlier one", async ({
-      page,
-    }) => {
-      // A state is kept in the history when it stays for a moment: the
-      // clock is moved on by hand.
-      await page.clock.install();
-      await open(page, url);
-      // The sample first, then the chosen image.
-      await page.clock.runFor(1000);
+    test("moving and zooming change the saved part", async ({ page }) => {
       await chooseFile(page, await wideImage());
-      await expect(downloadButton(page)).toBeEnabled();
-      await page.clock.runFor(1000);
-      const historyItems = page.getByRole("button", { name: historyName });
-      // The chosen image, in the middle, is kept in the history.
-      await expect(historyItems.last()).toHaveAttribute("aria-pressed", "true");
-      const middle = await historyItems.count();
 
       // To the right edge: the frame shows x 0–300, the red square 300–400.
       await editor(page).focus();
@@ -80,15 +62,9 @@ for (const locale of LOCALES) {
       let file = await download(page, downloadButton(page));
       expect((await readPng(file.buffer, 200, 200)).pixel).toEqual(CLEAR);
       expect((await readPng(file.buffer, 350, 200)).pixel).toEqual(RED);
-      await page.clock.runFor(1000);
-      await expect(historyItems).toHaveCount(middle + 1);
 
-      // Back to the middle from the history.
-      await historyItems.nth(middle - 1).click();
-      await expect(historyItems.nth(middle - 1)).toHaveAttribute(
-        "aria-pressed",
-        "true",
-      );
+      // Choosing the image again starts from the middle.
+      await chooseFile(page, await wideImage());
       file = await download(page, downloadButton(page));
       expect((await readPng(file.buffer, 200, 200)).pixel).toEqual(RED);
       expect((await readPng(file.buffer, 50, 200)).pixel).toEqual(CLEAR);

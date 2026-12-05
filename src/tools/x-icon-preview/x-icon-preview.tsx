@@ -29,7 +29,7 @@ import type { ToolLocale } from "@/tools/messages";
 import { ToolRoot } from "@/tools/tool-root";
 
 import { MAX_ZOOM, MIN_ZOOM, initialCrop, zoomCrop, type Crop } from "./crop";
-import { CroppedImage, type Picture } from "./cropped-image";
+import type { Picture } from "./cropped-image";
 import { IconEditor } from "./icon-editor";
 import { renderIcon } from "./render";
 import { ProfilePreview, type XTheme } from "./x-preview";
@@ -43,13 +43,6 @@ const DOWNLOAD_NAME = "x-icon.png";
 /** X's limits on the length of a display name and a username. */
 const NAME_MAX_LENGTH = 50;
 const HANDLE_MAX_LENGTH = 15;
-
-/**
- * The history: how long the image and its crop must stay unchanged to be
- * kept, and how many are kept (the oldest goes first).
- */
-const HISTORY_DELAY_MS = 600;
-const HISTORY_LENGTH = 8;
 
 /** A text field: the box around the input, with a ring on focus. */
 const TEXT_FIELD =
@@ -82,25 +75,12 @@ export default function XIconPreviewIsland({
 /** A chosen image. The sample is `null`: it is shown, but not saved. */
 type Loaded = { image: HTMLImageElement; picture: Picture } | null;
 
-/**
- * One state of the history. It lives in memory only: nothing is stored in
- * the browser, so the history is gone when the page is closed or reloaded.
- */
-type Entry = { id: number; loaded: Loaded; crop: Crop };
-
-const sameCrop = (a: Crop, b: Crop) =>
-  Math.abs(a.zoom - b.zoom) < 1e-6 &&
-  Math.abs(a.x - b.x) < 1e-6 &&
-  Math.abs(a.y - b.y) < 1e-6;
-
 function XIconPreview({ sample }: { sample: Picture }) {
   const { common, xIconPreview: t } = useMessages();
   const toast = useToast();
   const isDark = useIsDark();
   const [loaded, setLoaded] = useState<Loaded>(null);
   const [crop, setCrop] = useState<Crop>(() => initialCrop(sample.size));
-  const [history, setHistory] = useState<Entry[]>([]);
-  const nextId = useRef(0);
   // Follows the site's theme until a theme is chosen here.
   const [chosenTheme, setChosenTheme] = useState<XTheme | null>(null);
   const [name, setName] = useState(t.dummy.name);
@@ -116,49 +96,17 @@ function XIconPreview({ sample }: { sample: Picture }) {
   const theme: XTheme = chosenTheme ?? (isDark ? "dark" : "light");
   const picture = loaded?.picture ?? sample;
   const imageSize = picture.size;
-  const isCurrent = (entry: Entry) =>
-    entry.loaded === loaded && sameCrop(entry.crop, crop);
 
   useEffect(() => {
     setIsHeicSupport(getHeicSupport());
   }, []);
 
-  // A state that stays unchanged for a moment is added to the history,
-  // unless it is in the history already (such as one chosen from it).
+  // The object URL lives as long as its image is shown.
   useEffect(() => {
-    const timer = setTimeout(() => {
-      setHistory((entries) => {
-        if (entries.some((e) => e.loaded === loaded && sameCrop(e.crop, crop)))
-          return entries;
-        const entry = { id: nextId.current++, loaded, crop };
-        return [...entries, entry].slice(-HISTORY_LENGTH);
-      });
-    }, HISTORY_DELAY_MS);
-    return () => clearTimeout(timer);
-  }, [loaded, crop]);
-
-  // An image's object URL lives while the image is shown or in the history.
-  const urls = useRef(new Set<string>());
-  useEffect(() => {
-    if (loaded) urls.current.add(loaded.picture.src);
-    const used = new Set(
-      [loaded, ...history.map((e) => e.loaded)].flatMap((l) =>
-        l ? [l.picture.src] : [],
-      ),
-    );
-    for (const url of urls.current) {
-      if (!used.has(url)) {
-        URL.revokeObjectURL(url);
-        urls.current.delete(url);
-      }
-    }
-  }, [loaded, history]);
-  useEffect(() => {
-    const all = urls.current;
-    return () => {
-      for (const url of all) URL.revokeObjectURL(url);
-    };
-  }, []);
+    if (!loaded) return;
+    const url = loaded.picture.src;
+    return () => URL.revokeObjectURL(url);
+  }, [loaded]);
 
   const handleFileSelect = useCallback(
     async (file: File) => {
@@ -245,37 +193,6 @@ function XIconPreview({ sample }: { sample: Picture }) {
               />
             }
           />
-
-          {history.length > 1 && (
-            <div className="space-y-2">
-              <p className="text-sm leading-6 text-gray-600 dark:text-gray-400">
-                {t.history}
-              </p>
-              <ol className="flex flex-wrap gap-1">
-                {history.map((entry, i) => (
-                  <li key={entry.id}>
-                    <button
-                      type="button"
-                      aria-label={t.historyItem.replace("{n}", String(i + 1))}
-                      aria-pressed={isCurrent(entry)}
-                      onClick={() => {
-                        setLoaded(entry.loaded);
-                        setCrop(entry.crop);
-                      }}
-                      className="group focus-visible:outline-primary flex size-11 items-center justify-center rounded-full outline-hidden focus-visible:outline-2"
-                    >
-                      <span className="relative size-9 overflow-hidden rounded-full bg-gray-200 ring-2 ring-transparent ring-offset-2 ring-offset-white transition-shadow group-hover:ring-gray-300 group-aria-pressed:ring-(--color-primary) dark:bg-gray-700 dark:ring-offset-gray-800 dark:group-hover:ring-gray-600">
-                        <CroppedImage
-                          picture={entry.loaded?.picture ?? sample}
-                          crop={entry.crop}
-                        />
-                      </span>
-                    </button>
-                  </li>
-                ))}
-              </ol>
-            </div>
-          )}
 
           <div className="space-y-3">
             <div className="flex gap-3">

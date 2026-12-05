@@ -114,8 +114,6 @@ const en: ToolMessages = {
     chooseImage: "Choose image",
     save: "Save",
     privacy: "Your image is never sent anywhere.",
-    history: "History",
-    historyItem: "History {n}",
     theme: "X's theme",
     light: "Light",
     dark: "Dark",
