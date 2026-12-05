@@ -5,6 +5,7 @@ import { expect, test } from "@playwright/test";
 import {
   chooseFile,
   download,
+  dropFile,
   LOCALES,
   open,
   pngFile,
@@ -23,12 +24,17 @@ for (const locale of LOCALES) {
 
   test.describe(`X icon preview (${locale.lang})`, () => {
     test.beforeEach(async ({ page }) => {
-      // A page of its own at the root, not a tool under /apps.
-      await open(page, `${locale.prefix}/x-icon-preview`);
+      await open(page, url);
     });
 
+    // A page of its own at the root, not a tool under /apps.
+    const url = `${locale.prefix}/x-icon-preview`;
     const downloadButton = (page) =>
       page.getByRole("button", { name: m.save, exact: true });
+    /** The history's buttons: "履歴 1", "History 1" and so on. */
+    const historyName = new RegExp(
+      `^${m.historyItem.replace("{n}", String.raw`\d+`)}$`,
+    );
     const editor = (page) =>
       page.getByRole("application", { name: m.editorLabel });
 
@@ -51,28 +57,50 @@ for (const locale of LOCALES) {
       expect((await readPng(file.buffer, 50, 200)).pixel).toEqual(CLEAR);
     });
 
-    test("moving and zooming change the saved part", async ({ page }) => {
+    test("moving and zooming change the saved part; the history brings back an earlier one", async ({
+      page,
+    }) => {
+      // A state is kept in the history when it stays for a moment: the
+      // clock is moved on by hand.
+      await page.clock.install();
+      await open(page, url);
+      // The sample first, then the chosen image.
+      await page.clock.runFor(1000);
       await chooseFile(page, await wideImage());
+      await expect(downloadButton(page)).toBeEnabled();
+      await page.clock.runFor(1000);
+      const historyItems = page.getByRole("button", { name: historyName });
+      // The chosen image, in the middle, is kept in the history.
+      await expect(historyItems.last()).toHaveAttribute("aria-pressed", "true");
+      const middle = await historyItems.count();
+
       // To the right edge: the frame shows x 0–300, the red square 300–400.
       await editor(page).focus();
       for (let i = 0; i < 6; i++) await page.keyboard.press("Shift+ArrowRight");
       let file = await download(page, downloadButton(page));
       expect((await readPng(file.buffer, 200, 200)).pixel).toEqual(CLEAR);
       expect((await readPng(file.buffer, 350, 200)).pixel).toEqual(RED);
+      await page.clock.runFor(1000);
+      await expect(historyItems).toHaveCount(middle + 1);
 
-      // Back to the middle, then zoomed in: red everywhere near the center.
-      await page.getByRole("button", { name: m.reset, exact: true }).click();
+      // Back to the middle from the history.
+      await historyItems.nth(middle - 1).click();
+      await expect(historyItems.nth(middle - 1)).toHaveAttribute(
+        "aria-pressed",
+        "true",
+      );
+      file = await download(page, downloadButton(page));
+      expect((await readPng(file.buffer, 200, 200)).pixel).toEqual(RED);
+      expect((await readPng(file.buffer, 50, 200)).pixel).toEqual(CLEAR);
+
+      // Zoomed in with the keys: red everywhere near the center.
       await editor(page).focus();
       for (let i = 0; i < 8; i++) await page.keyboard.press("+");
       file = await download(page, downloadButton(page));
       expect((await readPng(file.buffer, 30, 30)).pixel).toEqual(RED);
 
-      // The zoom buttons: zoomed out to the start, the middle square again.
-      const zoomOut = page.getByRole("button", {
-        name: m.zoomOut,
-        exact: true,
-      });
-      while (await zoomOut.isEnabled()) await zoomOut.click();
+      // The slider in the editor zooms back out: the middle square again.
+      await page.getByRole("slider", { name: m.zoom, exact: true }).fill("100");
       file = await download(page, downloadButton(page));
       expect((await readPng(file.buffer, 50, 200)).pixel).toEqual(CLEAR);
 
@@ -80,6 +108,13 @@ for (const locale of LOCALES) {
       await editor(page).focus();
       await page.keyboard.press("Shift+ArrowUp");
       file = await download(page, downloadButton(page));
+      expect((await readPng(file.buffer, 200, 200)).pixel).toEqual(RED);
+    });
+
+    test("an image dropped on the page is chosen", async ({ page }) => {
+      await dropFile(page, await wideImage(), t.common.dropToUpload);
+      await expect(downloadButton(page)).toBeEnabled();
+      const file = await download(page, downloadButton(page));
       expect((await readPng(file.buffer, 200, 200)).pixel).toEqual(RED);
     });
 

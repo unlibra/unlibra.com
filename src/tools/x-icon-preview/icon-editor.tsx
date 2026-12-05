@@ -5,6 +5,7 @@ import {
   type Dispatch,
   type KeyboardEvent,
   type PointerEvent,
+  type ReactNode,
   type SetStateAction,
 } from "react";
 
@@ -22,10 +23,11 @@ const KEY_ZOOM = 1.1;
 const WHEEL_ZOOM = 0.002;
 
 /**
- * Where the frame sits in the editor, as a fraction of the editor's side on
- * each edge. The image outside the frame stays visible, dimmed.
+ * Where the frame sits in the editor, in percent of the editor's side on
+ * each edge. The image outside the frame stays visible, dimmed. The band
+ * below the frame is wider: it holds the `footer` (the zoom slider).
  */
-const FRAME_INSET = 0.1;
+const FRAME_INSET = { top: 8, right: 12, bottom: 16, left: 12 };
 
 type Point = { x: number; y: number };
 
@@ -37,10 +39,16 @@ export function IconEditor({
   picture,
   crop,
   setCrop,
+  footer,
 }: {
   picture: Picture;
   crop: Crop;
   setCrop: Dispatch<SetStateAction<Crop>>;
+  /**
+   * Shown in the band below the frame. It is not inside the editor, so its
+   * pointer and key events do not move the image.
+   */
+  footer: ReactNode;
 }) {
   const { xIconPreview: t } = useMessages();
   const frameRef = useRef<HTMLDivElement>(null);
@@ -144,35 +152,48 @@ export function IconEditor({
     }
   };
 
-  const inset = `${FRAME_INSET * 100}%`;
+  const inset = `${FRAME_INSET.top}% ${FRAME_INSET.right}% ${FRAME_INSET.bottom}% ${FRAME_INSET.left}%`;
 
   return (
     <div className="space-y-2">
-      <div
-        role="application"
-        aria-label={t.editorLabel}
-        aria-describedby={hintId}
-        tabIndex={0}
-        onPointerDown={onPointerDown}
-        onPointerMove={onPointerMove}
-        onPointerUp={onPointerEnd}
-        onPointerCancel={onPointerEnd}
-        onKeyDown={onKeyDown}
-        className="focus-visible:outline-primary relative mx-auto aspect-square w-full max-w-sm cursor-grab touch-none overflow-hidden rounded-lg bg-gray-900 outline-hidden select-none focus-visible:outline-2 focus-visible:outline-offset-2 active:cursor-grabbing"
-      >
-        <div ref={frameRef} className="absolute" style={{ inset }}>
-          <CroppedImage picture={picture} crop={crop} />
-          {/* Outside the frame: dimmed more than the corners. */}
-          <div className="pointer-events-none absolute inset-0 shadow-[0_0_0_9999px_rgb(0_0_0/0.6)] outline outline-white/70" />
-          {/* The circle X shows: the corners of the frame dimmed. */}
-          <div className="pointer-events-none absolute inset-0 overflow-hidden">
-            <div className="absolute inset-0 rounded-full shadow-[0_0_0_9999px_rgb(0_0_0/0.4)] outline outline-white" />
+      <div className="relative mx-auto w-full max-w-sm">
+        <div
+          role="application"
+          aria-label={t.editorLabel}
+          aria-describedby={hintId}
+          tabIndex={0}
+          onPointerDown={onPointerDown}
+          onPointerMove={onPointerMove}
+          onPointerUp={onPointerEnd}
+          onPointerCancel={onPointerEnd}
+          onKeyDown={onKeyDown}
+          className="focus-visible:outline-primary relative aspect-square w-full cursor-grab touch-none overflow-hidden rounded-lg bg-gray-900 outline-hidden select-none focus-visible:outline-2 focus-visible:outline-offset-2 active:cursor-grabbing"
+        >
+          <div ref={frameRef} className="absolute" style={{ inset }}>
+            <CroppedImage picture={picture} crop={crop} />
+            {/* Outside the frame: dimmed more than the corners. */}
+            <div className="pointer-events-none absolute inset-0 shadow-[0_0_0_9999px_rgb(0_0_0/0.6)] outline outline-white/70" />
+            {/* The circle X shows: the corners of the frame dimmed. */}
+            <div className="pointer-events-none absolute inset-0 overflow-hidden">
+              <div className="absolute inset-0 rounded-full shadow-[0_0_0_9999px_rgb(0_0_0/0.4)] outline outline-white" />
+            </div>
           </div>
+        </div>
+        <div
+          className="absolute flex items-center"
+          style={{
+            left: `${FRAME_INSET.left}%`,
+            right: `${FRAME_INSET.right}%`,
+            bottom: 0,
+            height: `${FRAME_INSET.bottom}%`,
+          }}
+        >
+          {footer}
         </div>
       </div>
       <p
         id={hintId}
-        className="text-sm leading-6 text-gray-600 dark:text-gray-400"
+        className="mx-auto max-w-sm text-sm leading-6 text-gray-600 dark:text-gray-400"
       >
         {t.editorHint}
       </p>

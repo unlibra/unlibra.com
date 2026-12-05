@@ -19,11 +19,11 @@ import {
   IconClipboard as Clipboard,
   IconCopy as Copy,
   IconDots as Dots,
+  IconDownload as Download,
   IconFilePlus as FilePlus,
   IconHeart as Heart,
   IconInfoCircle as InfoCircle,
   IconMessageCircle as MessageCircle,
-  IconMinus as Minus,
   IconMoon as Moon,
   IconPhoto as Photo,
   IconPin as Pin,
@@ -64,11 +64,11 @@ export const IconCircleCheck = decorative(CircleCheck);
 export const IconClipboard = decorative(Clipboard);
 export const IconCopy = decorative(Copy);
 export const IconDots = decorative(Dots);
+export const IconDownload = decorative(Download);
 export const IconFilePlus = decorative(FilePlus);
 export const IconHeart = decorative(Heart);
 export const IconInfoCircle = decorative(InfoCircle);
 export const IconMessageCircle = decorative(MessageCircle);
-export const IconMinus = decorative(Minus);
 export const IconMoon = decorative(Moon);
 export const IconPhoto = decorative(Photo);
 export const IconPin = decorative(Pin);

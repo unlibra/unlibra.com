@@ -1,8 +1,8 @@
 ---
 // The X icon preview (/x-icon-preview, /en/x-icon-preview): a page of its
 // own at the site's root, as Just HEX and the swatch book, not a tool under
-// /apps. It has no breadcrumb and no tool sections: the title, one line on
-// what it is for, and the editor beside the preview.
+// /apps. It has no breadcrumb and no tool sections: the title, two lines on
+// what it does, and the editor beside the preview.
 import xIconSample from "@/assets/tools/third-party/x-icon-preview-sample.webp";
 import { serializeJsonLd } from "@/components/ui/json-ld";
 import type { Locale } from "@/config/locales";
@@ -56,8 +56,11 @@ const webApplication = {
   <main class="mx-auto w-full max-w-6xl px-4 pt-10 pb-16 sm:px-6 sm:pt-14 lg:px-8">
     <div class="mb-10 space-y-3 text-center sm:mb-14">
       <h1 class="text-[1.75rem]/11 font-semibold">{t.title}</h1>
-      <p class="leading-7 text-gray-600 [word-break:auto-phrase] dark:text-gray-400">
-        {t.lead}
+      {/* One sentence per line; within one, it wraps at a phrase. */}
+      <p class="mx-auto max-w-3xl leading-7 text-gray-600 [word-break:auto-phrase] dark:text-gray-400">
+        {t.lead.map((sentence) => (
+          <span class="block">{sentence}</span>
+        ))}
       </p>
     </div>
     <XIconPreview
