@@ -104,10 +104,6 @@ export default {
     editorLabel: "アイコンの切り抜き範囲",
     editorHint:
       "ドラッグで移動、ホイールやピンチで拡大縮小できます。矢印キーで移動、+と-のキーで拡大縮小もできます。",
-    editorPlaceholder: {
-      line1: "画像を選択すると",
-      line2: "ここで位置と大きさを調整できます",
-    },
     zoom: "拡大",
     move: "移動",
     moveUp: "上へ移動",
@@ -136,9 +132,13 @@ export default {
       tabReplies: "返信",
       tabMedia: "メディア",
       post1: "新しいアイコンにしました。",
-      post1Time: "1時間",
-      post2: "見え方を確かめてから変えると安心。",
-      post2Time: "3時間",
+      post1Time: "2分",
+      post2:
+        "クソッ、最近のXってアイコン連続で変えるだけでロックされて、マジでクレイジーだわ。",
+      post2Time: "1時間",
+      post3:
+        "新しいカフェに行ってみたんですけど、コーヒーが想像以上に美味しかったです！雰囲気も落ち着いていて、また行きたいな～☕️",
+      post3Time: "5時間",
     },
     errors: {
       imageLoadFailed: "画像の読み込みに失敗しました",

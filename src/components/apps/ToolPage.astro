@@ -1,4 +1,5 @@
 ---
+import xIconSample from "@/assets/tools/x-icon-preview-sample.webp";
 import Breadcrumb from "@/components/ui/Breadcrumb.astro";
 import { serializeJsonLd } from "@/components/ui/json-ld";
 import BaseLayout from "@/layouts/BaseLayout.astro";
@@ -99,7 +100,16 @@ const webApplication = {
       {tool === "password-generator" && (
         <PasswordGenerator client:load locale={lang} />
       )}
-      {tool === "x-icon-preview" && <XIconPreview client:load locale={lang} />}
+      {tool === "x-icon-preview" && (
+        <XIconPreview
+          client:load
+          locale={lang}
+          sample={{
+            src: xIconSample.src,
+            size: { width: xIconSample.width, height: xIconSample.height },
+          }}
+        />
+      )}
     </div>
   </main>
 </BaseLayout>

@@ -108,10 +108,6 @@ const en: ToolMessages = {
     editorLabel: "Crop area of the icon",
     editorHint:
       "Drag to move, and scroll or pinch to zoom. You can also move with the arrow keys and zoom with the + and - keys.",
-    editorPlaceholder: {
-      line1: "Select an image",
-      line2: "to adjust its position and size here.",
-    },
     zoom: "Zoom",
     move: "Move",
     moveUp: "Move up",
@@ -140,9 +136,13 @@ const en: ToolMessages = {
       tabReplies: "Replies",
       tabMedia: "Media",
       post1: "Changed my profile picture.",
-      post1Time: "1h",
-      post2: "Checking how it looks before changing it.",
-      post2Time: "3h",
+      post1Time: "2m",
+      post2:
+        "Ugh, X locks you out just for changing your icon a few times in a row. That's insane.",
+      post2Time: "1h",
+      post3:
+        "Tried a new café and the coffee was way better than I expected! Calm vibe too, so I'd love to go back ☕️",
+      post3Time: "5h",
     },
     errors: {
       imageLoadFailed: "Failed to load the image.",

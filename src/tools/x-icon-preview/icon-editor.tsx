@@ -8,7 +8,6 @@ import {
   type SetStateAction,
 } from "react";
 
-import { IconPhoto } from "@/components/ui/icons";
 import { useMessages } from "@/tools/i18n";
 
 import { moveCrop, zoomCrop, type Crop } from "./crop";
@@ -39,7 +38,7 @@ export function IconEditor({
   crop,
   setCrop,
 }: {
-  picture: Picture | null;
+  picture: Picture;
   crop: Crop;
   setCrop: Dispatch<SetStateAction<Crop>>;
 }) {
@@ -47,7 +46,7 @@ export function IconEditor({
   const frameRef = useRef<HTMLDivElement>(null);
   const pointers = useRef(new Map<number, Point>());
   const hintId = useId();
-  const imageSize = picture?.size;
+  const imageSize = picture.size;
 
   /** A point of the page in frame units, and the frame's side in pixels. */
   const toFrame = (clientX: number, clientY: number) => {
@@ -65,7 +64,7 @@ export function IconEditor({
   useEffect(() => {
     const frame = frameRef.current;
     const editor = frame?.parentElement;
-    if (!editor || !imageSize) return;
+    if (!editor) return;
     const onWheel = (e: WheelEvent) => {
       e.preventDefault();
       const rect = frame.getBoundingClientRect();
@@ -87,7 +86,6 @@ export function IconEditor({
   }, [imageSize, setCrop]);
 
   const onPointerDown = (e: PointerEvent<HTMLDivElement>) => {
-    if (!imageSize) return;
     e.currentTarget.setPointerCapture(e.pointerId);
     pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
   };
@@ -95,7 +93,7 @@ export function IconEditor({
   const onPointerMove = (e: PointerEvent<HTMLDivElement>) => {
     const map = pointers.current;
     const previous = map.get(e.pointerId);
-    if (!imageSize || !previous) return;
+    if (!previous) return;
     const current = { x: e.clientX, y: e.clientY };
 
     if (map.size === 1) {
@@ -126,7 +124,6 @@ export function IconEditor({
   };
 
   const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
-    if (!imageSize) return;
     const step = e.shiftKey ? KEY_STEP_LARGE : KEY_STEP;
     const moves: Record<string, [number, number]> = {
       ArrowUp: [0, -step],
@@ -152,50 +149,33 @@ export function IconEditor({
   return (
     <div className="space-y-2">
       <div
-        role={picture ? "application" : undefined}
-        aria-label={picture ? t.editorLabel : undefined}
-        aria-describedby={picture ? hintId : undefined}
-        tabIndex={picture ? 0 : undefined}
+        role="application"
+        aria-label={t.editorLabel}
+        aria-describedby={hintId}
+        tabIndex={0}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={onPointerEnd}
         onPointerCancel={onPointerEnd}
         onKeyDown={onKeyDown}
-        className={`focus-visible:outline-primary relative mx-auto aspect-square w-full max-w-sm touch-none overflow-hidden rounded-lg outline-hidden select-none focus-visible:outline-2 focus-visible:outline-offset-2 ${
-          picture
-            ? "cursor-grab bg-gray-900 active:cursor-grabbing"
-            : "dark:bg-atom-one-dark-light bg-gray-50"
-        }`}
+        className="focus-visible:outline-primary relative mx-auto aspect-square w-full max-w-sm cursor-grab touch-none overflow-hidden rounded-lg bg-gray-900 outline-hidden select-none focus-visible:outline-2 focus-visible:outline-offset-2 active:cursor-grabbing"
       >
         <div ref={frameRef} className="absolute" style={{ inset }}>
-          {picture && (
-            <>
-              <CroppedImage picture={picture} crop={crop} />
-              {/* Outside the frame: dimmed more than the corners. */}
-              <div className="pointer-events-none absolute inset-0 shadow-[0_0_0_9999px_rgb(0_0_0/0.6)] outline outline-white/70" />
-              {/* The circle X shows: the corners of the frame dimmed. */}
-              <div className="pointer-events-none absolute inset-0 overflow-hidden">
-                <div className="absolute inset-0 rounded-full shadow-[0_0_0_9999px_rgb(0_0_0/0.4)] outline outline-white" />
-              </div>
-            </>
-          )}
-        </div>
-        {!picture && (
-          <div className="absolute inset-0 flex flex-col items-center justify-center text-center text-sm leading-6 text-gray-600 dark:text-gray-400">
-            <IconPhoto className="mb-2 size-12" />
-            <p>{t.editorPlaceholder.line1}</p>
-            <p>{t.editorPlaceholder.line2}</p>
+          <CroppedImage picture={picture} crop={crop} />
+          {/* Outside the frame: dimmed more than the corners. */}
+          <div className="pointer-events-none absolute inset-0 shadow-[0_0_0_9999px_rgb(0_0_0/0.6)] outline outline-white/70" />
+          {/* The circle X shows: the corners of the frame dimmed. */}
+          <div className="pointer-events-none absolute inset-0 overflow-hidden">
+            <div className="absolute inset-0 rounded-full shadow-[0_0_0_9999px_rgb(0_0_0/0.4)] outline outline-white" />
           </div>
-        )}
+        </div>
       </div>
-      {picture && (
-        <p
-          id={hintId}
-          className="text-sm leading-6 text-gray-600 dark:text-gray-400"
-        >
-          {t.editorHint}
-        </p>
-      )}
+      <p
+        id={hintId}
+        className="text-sm leading-6 text-gray-600 dark:text-gray-400"
+      >
+        {t.editorHint}
+      </p>
     </div>
   );
 }

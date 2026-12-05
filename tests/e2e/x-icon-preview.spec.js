@@ -35,9 +35,7 @@ for (const locale of LOCALES) {
     test("the saved icon is the middle square at first, 400×400", async ({
       page,
     }) => {
-      await expect(downloadButton(page)).toBeDisabled();
       await chooseFile(page, await wideImage());
-      await expect(editor(page)).toBeVisible();
 
       const file = await download(page, downloadButton(page));
       expect(file.name).toBe("x-icon.png");
@@ -105,16 +103,31 @@ for (const locale of LOCALES) {
       await expect(page.locator('[data-x-copy][role="img"]')).toHaveCount(2);
     });
 
-    test("the previews show the chosen image in circles", async ({ page }) => {
-      await chooseFile(page, await wideImage());
+    test("the sample is shown in circles until an image is chosen", async ({
+      page,
+    }) => {
       const avatars = page.locator('[role="img"] .rounded-full:has(> img)');
-      // The profile's icon and three posts.
-      await expect(avatars).toHaveCount(4);
+      const sources = () =>
+        avatars.evaluateAll((els) =>
+          els.map((el) => el.querySelector("img").getAttribute("src")),
+        );
+      // The profile's icon, its post, and the three posts of the timeline.
+      await expect(avatars).toHaveCount(5);
       for (const avatar of await avatars.all()) {
         expect(
           await avatar.evaluate((el) => getComputedStyle(el).overflow),
         ).toBe("hidden");
       }
+      // The sample can be adjusted but not saved.
+      await expect(editor(page)).toBeVisible();
+      await expect(downloadButton(page)).toBeDisabled();
+      for (const src of await sources()) {
+        expect(src).toMatch(/x-icon-preview-sample/);
+      }
+
+      await chooseFile(page, await wideImage());
+      await expect(downloadButton(page)).toBeEnabled();
+      for (const src of await sources()) expect(src).toMatch(/^blob:/);
     });
   });
 }

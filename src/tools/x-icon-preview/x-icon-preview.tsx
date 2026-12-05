@@ -54,22 +54,32 @@ const BUTTON_STEP = 0.02;
 const DOWNLOAD_NAME = "x-icon.png";
 
 /** Island entry: the tool body of the X icon preview page. */
-export default function XIconPreviewIsland({ locale }: { locale: ToolLocale }) {
+export default function XIconPreviewIsland({
+  locale,
+  sample,
+}: {
+  locale: ToolLocale;
+  /**
+   * Shown until an image is chosen. It can be adjusted but not saved. The
+   * page passes it, as code in src/tools may not import the image (LICENSE).
+   */
+  sample: Picture;
+}) {
   return (
     <ToolRoot locale={locale}>
-      <XIconPreview />
+      <XIconPreview sample={sample} />
     </ToolRoot>
   );
 }
 
 type Loaded = { image: HTMLImageElement; picture: Picture };
 
-function XIconPreview() {
+function XIconPreview({ sample }: { sample: Picture }) {
   const { common, xIconPreview: t } = useMessages();
   const toast = useToast();
   const isDark = useIsDark();
   const [loaded, setLoaded] = useState<Loaded | null>(null);
-  const [crop, setCrop] = useState<Crop>({ zoom: MIN_ZOOM, x: 0, y: 0 });
+  const [crop, setCrop] = useState<Crop>(() => initialCrop(sample.size));
   // Follows the site's theme until a theme is chosen here.
   const [chosenTheme, setChosenTheme] = useState<XTheme | null>(null);
   const [isSaving, setIsSaving] = useState(false);
@@ -77,8 +87,8 @@ function XIconPreview() {
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const theme: XTheme = chosenTheme ?? (isDark ? "dark" : "light");
-  const picture = loaded?.picture ?? null;
-  const imageSize = picture?.size;
+  const picture = loaded?.picture ?? sample;
+  const imageSize = picture.size;
 
   useEffect(() => {
     setIsHeicSupport(getHeicSupport());
@@ -128,7 +138,7 @@ function XIconPreview() {
   );
 
   const move = (dx: number, dy: number) => {
-    if (imageSize) setCrop((c) => moveCrop(imageSize, c, dx, dy));
+    setCrop((c) => moveCrop(imageSize, c, dx, dy));
   };
 
   const handleDownload = useCallback(async () => {
@@ -185,55 +195,51 @@ function XIconPreview() {
           <div className="space-y-4">
             <h2 className="text-base font-semibold">{t.adjust}</h2>
             <IconEditor picture={picture} crop={crop} setCrop={setCrop} />
-            {imageSize && (
-              <>
-                <Slider
-                  label={t.zoom}
-                  value={Math.round(crop.zoom * 100)}
-                  min={MIN_ZOOM * 100}
-                  max={MAX_ZOOM * 100}
-                  unit="%"
-                  onChange={(percent) =>
-                    setCrop((c) => zoomCrop(imageSize, c, percent / 100))
-                  }
-                />
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="mr-2 text-base font-medium">{t.move}</span>
-                  <MoveButton
-                    label={t.moveLeft}
-                    onClick={() => move(-BUTTON_STEP, 0)}
-                  >
-                    <IconArrowLeft className="size-5" />
-                  </MoveButton>
-                  <MoveButton
-                    label={t.moveUp}
-                    onClick={() => move(0, -BUTTON_STEP)}
-                  >
-                    <IconArrowUp className="size-5" />
-                  </MoveButton>
-                  <MoveButton
-                    label={t.moveDown}
-                    onClick={() => move(0, BUTTON_STEP)}
-                  >
-                    <IconArrowDown className="size-5" />
-                  </MoveButton>
-                  <MoveButton
-                    label={t.moveRight}
-                    onClick={() => move(BUTTON_STEP, 0)}
-                  >
-                    <IconArrowRight className="size-5" />
-                  </MoveButton>
-                  <button
-                    type="button"
-                    onClick={() => setCrop(initialCrop(imageSize))}
-                    className="focus-visible:outline-primary ml-auto flex h-11 items-center gap-2 rounded-lg px-3 text-base font-medium outline-hidden transition-colors hover:bg-gray-100 focus-visible:outline-2 dark:hover:bg-gray-700"
-                  >
-                    <IconRefresh className="size-5" />
-                    {t.reset}
-                  </button>
-                </div>
-              </>
-            )}
+            <Slider
+              label={t.zoom}
+              value={Math.round(crop.zoom * 100)}
+              min={MIN_ZOOM * 100}
+              max={MAX_ZOOM * 100}
+              unit="%"
+              onChange={(percent) =>
+                setCrop((c) => zoomCrop(imageSize, c, percent / 100))
+              }
+            />
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="mr-2 text-base font-medium">{t.move}</span>
+              <MoveButton
+                label={t.moveLeft}
+                onClick={() => move(-BUTTON_STEP, 0)}
+              >
+                <IconArrowLeft className="size-5" />
+              </MoveButton>
+              <MoveButton
+                label={t.moveUp}
+                onClick={() => move(0, -BUTTON_STEP)}
+              >
+                <IconArrowUp className="size-5" />
+              </MoveButton>
+              <MoveButton
+                label={t.moveDown}
+                onClick={() => move(0, BUTTON_STEP)}
+              >
+                <IconArrowDown className="size-5" />
+              </MoveButton>
+              <MoveButton
+                label={t.moveRight}
+                onClick={() => move(BUTTON_STEP, 0)}
+              >
+                <IconArrowRight className="size-5" />
+              </MoveButton>
+              <button
+                type="button"
+                onClick={() => setCrop(initialCrop(imageSize))}
+                className="focus-visible:outline-primary ml-auto flex h-11 items-center gap-2 rounded-lg px-3 text-base font-medium outline-hidden transition-colors hover:bg-gray-100 focus-visible:outline-2 dark:hover:bg-gray-700"
+              >
+                <IconRefresh className="size-5" />
+                {t.reset}
+              </button>
+            </div>
           </div>
 
           <div className="flex flex-col items-center gap-2">

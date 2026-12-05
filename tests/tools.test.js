@@ -193,7 +193,14 @@ test("E3: each tool page has its own island, loaded on page load", () => {
     assert.ok(existsSync(join(dist, island.component.slice(1))), path);
     assert.equal(island.client, "load", path);
     // Astro serializes each prop as [type, value]; 0 is a plain value.
-    assert.deepEqual(island.props, { locale: [0, lang] }, path);
+    // The X icon preview also gets its sample image from the page.
+    const { locale, ...others } = island.props;
+    assert.deepEqual(locale, [0, lang], path);
+    assert.deepEqual(
+      Object.keys(others),
+      tool === "x-icon-preview" ? ["sample"] : [],
+      path,
+    );
   }
 });
 

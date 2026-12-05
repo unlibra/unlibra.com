@@ -70,13 +70,13 @@ function Screen({
   );
 }
 
-/** The icon as X shows it: a circle. Empty before an image is chosen. */
+/** The icon as X shows it: a circle. */
 function Avatar({
   picture,
   crop,
   className,
 }: {
-  picture: Picture | null;
+  picture: Picture;
   crop: Crop;
   className: string;
 }) {
@@ -84,7 +84,7 @@ function Avatar({
     <div
       className={`relative shrink-0 overflow-hidden rounded-full bg-(--xp-blank) ${className}`}
     >
-      {picture && <CroppedImage picture={picture} crop={crop} />}
+      <CroppedImage picture={picture} crop={crop} />
     </div>
   );
 }
@@ -94,7 +94,7 @@ export function ProfilePreview({
   crop,
   theme,
 }: {
-  picture: Picture | null;
+  picture: Picture;
   crop: Crop;
   theme: XTheme;
 }) {
@@ -159,7 +159,7 @@ export function TimelinePreview({
   crop,
   theme,
 }: {
-  picture: Picture | null;
+  picture: Picture;
   crop: Crop;
   theme: XTheme;
 }) {
@@ -169,6 +169,7 @@ export function TimelinePreview({
     <Screen theme={theme} label={t.timelineAlt}>
       <Post picture={picture} crop={crop} text={d.post1} time={d.post1Time} />
       <Post picture={picture} crop={crop} text={d.post2} time={d.post2Time} />
+      <Post picture={picture} crop={crop} text={d.post3} time={d.post3Time} />
     </Screen>
   );
 }
@@ -179,7 +180,7 @@ function Post({
   text,
   time,
 }: {
-  picture: Picture | null;
+  picture: Picture;
   crop: Crop;
   text: string;
   time: string;
