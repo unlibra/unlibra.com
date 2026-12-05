@@ -74,8 +74,7 @@ export function IconEditor({
   // React's wheel listener is passive, so the page would scroll as well.
   useEffect(() => {
     const frame = frameRef.current;
-    const editor = frame?.parentElement;
-    if (!editor) return;
+    if (!frame) return;
     // Around the frame's center, wherever the pointer is.
     const onWheel = (e: WheelEvent) => {
       e.preventDefault();
@@ -83,23 +82,23 @@ export function IconEditor({
         zoomCrop(imageSize, c, c.zoom * Math.exp(-e.deltaY * WHEEL_ZOOM)),
       );
     };
-    editor.addEventListener("wheel", onWheel, { passive: false });
-    return () => editor.removeEventListener("wheel", onWheel);
+    frame.addEventListener("wheel", onWheel, { passive: false });
+    return () => frame.removeEventListener("wheel", onWheel);
   }, [imageSize, setCrop]);
 
   // Safari on iPhone may still scroll or zoom the page under touch-action:
   // none, and then cancels the pointers. Cancelling the touches and its
   // gesture events keeps a drag and a pinch on the image.
   useEffect(() => {
-    const editor = frameRef.current?.parentElement;
-    if (!editor) return;
+    const frame = frameRef.current;
+    if (!frame) return;
     const prevent = (e: Event) => e.preventDefault();
     const events = ["touchstart", "touchmove", "gesturestart", "gesturechange"];
     for (const type of events) {
-      editor.addEventListener(type, prevent, { passive: false });
+      frame.addEventListener(type, prevent, { passive: false });
     }
     return () => {
-      for (const type of events) editor.removeEventListener(type, prevent);
+      for (const type of events) frame.removeEventListener(type, prevent);
     };
   }, []);
 
@@ -167,19 +166,23 @@ export function IconEditor({
   return (
     <div className="space-y-2">
       <div className="relative mx-auto w-full max-w-sm">
-        <div
-          role="application"
-          aria-label={t.editorLabel}
-          aria-describedby={hintId}
-          tabIndex={0}
-          onPointerDown={onPointerDown}
-          onPointerMove={onPointerMove}
-          onPointerUp={onPointerEnd}
-          onPointerCancel={onPointerEnd}
-          onKeyDown={onKeyDown}
-          className="focus-visible:outline-primary relative aspect-square w-full cursor-grab touch-none overflow-hidden rounded-lg bg-gray-900 outline-hidden select-none focus-visible:outline-2 focus-visible:outline-offset-2 active:cursor-grabbing"
-        >
-          <div ref={frameRef} className="absolute" style={{ inset }}>
+        {/* Only the frame takes pointers: on a phone the editor fills the
+            screen's width, and the band around the frame scrolls the page. */}
+        <div className="relative aspect-square w-full overflow-hidden rounded-lg bg-gray-900 select-none">
+          <div
+            ref={frameRef}
+            role="application"
+            aria-label={t.editorLabel}
+            aria-describedby={hintId}
+            tabIndex={0}
+            onPointerDown={onPointerDown}
+            onPointerMove={onPointerMove}
+            onPointerUp={onPointerEnd}
+            onPointerCancel={onPointerEnd}
+            onKeyDown={onKeyDown}
+            className="focus-visible:outline-primary absolute cursor-grab touch-none outline-hidden focus-visible:outline-2 focus-visible:outline-offset-2 active:cursor-grabbing"
+            style={{ inset }}
+          >
             <CroppedImage picture={picture} crop={crop} />
             {/* Outside the frame: dimmed more than the corners. */}
             <div className="pointer-events-none absolute inset-0 shadow-[0_0_0_9999px_rgb(0_0_0/0.6)] outline outline-white/70" />

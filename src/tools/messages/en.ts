@@ -110,7 +110,7 @@ const en: ToolMessages = {
     previewHeading: "How it looks on X",
     editorLabel: "Crop area of the icon",
     editorHint:
-      "Drag to move, scroll or pinch to zoom. You can also drop an image here.",
+      "Drag inside the frame to move, scroll or pinch to zoom. You can also drop an image here.",
     zoom: "Zoom",
     chooseImage: "Choose image",
     save: "Save image",
@@ -119,6 +119,7 @@ const en: ToolMessages = {
     light: "Light",
     dark: "Dark",
     profileAlt: "How it looks on an X profile",
+    previewLoading: "Preparing the preview",
     nameLabel: "Name",
     handleLabel: "Username",
     dummy: {

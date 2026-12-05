@@ -105,7 +105,7 @@ export default {
     previewHeading: "Xでの見え方",
     editorLabel: "アイコンの切り抜き範囲",
     editorHint:
-      "ドラッグで移動、ホイールやピンチで拡大縮小。画像はここにドロップしても選べます。",
+      "枠の中をドラッグで移動、ホイールやピンチで拡大縮小。画像はここにドロップしても選べます。",
     zoom: "拡大率",
     chooseImage: "画像を選ぶ",
     save: "画像を保存",
@@ -114,6 +114,7 @@ export default {
     light: "ライト",
     dark: "ダーク",
     profileAlt: "Xのプロフィールでの見え方",
+    previewLoading: "プレビューを準備中",
     nameLabel: "名前",
     handleLabel: "ユーザー名",
     dummy: {
