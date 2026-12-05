@@ -38,12 +38,18 @@ if (!existsSync(join(dist, "index.html"))) {
 
 const list = readFileSync(join(dist, LICENSES_FILE), "utf8");
 
-/** "name version" of each package in the summary at the top of the list. */
+/**
+ * "name version" of each package in the summary at the top of the list,
+ * before the first section: a license text may have lines of the same
+ * shape (rolldown's lists the packages of a bundle it embeds).
+ */
 const listedPackages = () =>
-  [...list.matchAll(/^ {2}- (\S+) (\S+) \(/gm)].map(([, name, version]) => ({
-    name,
-    version,
-  }));
+  [...list.split(/^={78}$/m)[0].matchAll(/^ {2}- (\S+) (\S+) \(/gm)].map(
+    ([, name, version]) => ({
+      name,
+      version,
+    }),
+  );
 
 /** The section of the list for one package (and version, if given). */
 const sectionOf = (name, version = "") => {
@@ -85,6 +91,7 @@ test("H4/H5: the list has exactly the packages the build output ships", () => {
     listedPackages().map((p) => p.name),
     [
       "@astrojs/react",
+      "@astrojs/react-renderer",
       "@fontsource-variable/noto-sans-jp",
       "@fontsource/dm-mono",
       "@headlessui/react",
