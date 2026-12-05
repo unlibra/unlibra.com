@@ -13,7 +13,7 @@ import pypiImg from "@/assets/pypi.svg";
 import justHexIcon from "@/assets/tools/just-hex.svg";
 import colorPalettesIcon from "@/assets/tools/color-palettes.svg";
 // The sample the page shows, as on its profile.
-import xIconPreviewIcon from "@/assets/tools/third-party/x-icon-preview-sample-labeled.webp";
+import xIconPreviewIcon from "@/assets/tools/third-party/x-icon-preview-sample.webp";
 import { paths, type SitePath } from "@/config/site";
 import { toolIcons, toolPath } from "@/config/tools";
 import type messages from "@/messages/ja";

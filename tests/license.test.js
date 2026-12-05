@@ -250,27 +250,22 @@ test("ui-revise3 (user): the BOOTH image with other creators' material is in the
 
 test("the sample icon made with another party's icon maker is excluded by section 3 (user)", () => {
   const dir = "src/assets/tools/third-party";
-  // The icon and the icon with the word SAMPLE (unlibra's, kept outside).
-  const files = ["x-icon-preview-sample", "x-icon-preview-sample-labeled"];
-  assert.deepEqual(
-    readdirSync(join(root, dir)).sort(),
-    files.map((file) => `${file}.webp`).sort(),
-  );
+  assert.deepEqual(readdirSync(join(root, dir)), [
+    "x-icon-preview-sample.webp",
+  ]);
   const text = section(3).replace(/\s+/g, " ");
-  for (const file of files) {
-    assert.match(text, new RegExp(`${dir}/${file}\\.webp`));
-  }
+  assert.match(text, new RegExp(`${dir}/x-icon-preview-sample\\.webp`));
   for (const n of [1, 2, 4]) {
     assert.doesNotMatch(section(n), /tools\/third-party/, `section ${n}`);
   }
-  // The page and the card show the labeled one from there.
+  // The page and the card show it from there.
   for (const file of [
     "src/components/pages/XIconPreviewPage.astro",
     "src/config/works.ts",
   ]) {
     assert.match(
       read(file),
-      /from "@\/assets\/tools\/third-party\/x-icon-preview-sample-labeled\.webp"/,
+      /from "@\/assets\/tools\/third-party\/x-icon-preview-sample\.webp"/,
       file,
     );
   }
