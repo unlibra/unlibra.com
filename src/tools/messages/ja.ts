@@ -92,6 +92,58 @@ export default {
       generateFailed: "ファビコンの生成に失敗しました",
     },
   },
+  xIconPreview: {
+    title: "Xアイコンプレビュー",
+    description:
+      "Xのアイコンにしたい画像を選んで、プロフィールとタイムラインでの見え方をライト・ダークで確かめられる無料ツール。位置と大きさを調整し、Xにそのままアップロードできる画像を保存できます。画像は外部に送信されません。",
+    lead: [
+      "制限なしのアイコンプレビュー。何度でも、好きなだけ。",
+      "アイコンにしたい画像を選ぶと、プロフィールとタイムラインでどう見えるかを確かめられます。",
+      "位置と大きさを決めたら、Xにそのままアップロードできる画像を保存できます。",
+    ],
+    editorHeading: "切り抜き",
+    previewHeading: "Xでの見え方",
+    editorLabel: "アイコンの切り抜き範囲",
+    editorHint:
+      "ドラッグで移動、ホイールやピンチで拡大縮小。画像はここにドロップしても選べます。",
+    zoom: "拡大率",
+    chooseImage: "画像を選ぶ",
+    save: "画像を保存",
+    privacy: "画像は外部に送信されません。",
+    theme: "Xの表示",
+    light: "ライト",
+    dark: "ダーク",
+    profileAlt: "Xのプロフィールでの見え方",
+    nameLabel: "名前",
+    handleLabel: "ユーザー名",
+    dummy: {
+      name: "唯野れい",
+      handle: "sample",
+      bio: "ゴンチャがあれば生きていける人🧋🤍\n気分でアイコンころころ変えがちです🎀",
+      joined: "2020年1月からXを利用しています",
+      following: "フォロー中",
+      followers: "フォロワー",
+      follow: "フォロー",
+      tabPosts: "ポスト",
+      tabReplies: "返信",
+      tabReposts: "リポスト",
+      tabMedia: "メディア",
+      post1:
+        "クソッ、最近のXってアイコン連続で変えるだけでロックされて、マジでクレイジーだわ。",
+      post1Time: "1時間",
+      post2: "週末はずっとゲームしてた🎮 積んでたやつ、やっと1本クリア！",
+      post2Time: "3時間",
+      post3:
+        "新しいカフェに行ってみたんですけど、ミルクティーが想像以上に美味しかったです！雰囲気も落ち着いていて、また行きたいな～☕️",
+      post3Time: "5時間",
+      post4: "ねむい",
+      post4Time: "12月1日",
+    },
+    errors: {
+      imageLoadFailed: "画像の読み込みに失敗しました",
+      saveFailed: "画像の保存に失敗しました",
+    },
+  },
   svgOptimizer: {
     uploadHint: "SVGファイルをアップロードできます (最大10MB)",
     previewPlaceholder: {

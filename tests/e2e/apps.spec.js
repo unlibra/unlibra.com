@@ -11,13 +11,14 @@ for (const lang of ["ja", "en"]) {
     await open(page, apps);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Apps");
     const cards = page.locator("main [data-work]");
-    // Just HEX and the swatch book first, in a section of their own (their
-    // pages are at the root), then the tools; all as list cards.
+    // Just HEX, the swatch book and the X icon preview first, in a section
+    // of their own (their pages are at the root), then the tools; all as
+    // list cards.
     await expect(
       page.locator("#apps-web").locator("xpath=..").locator("[data-work]"),
-    ).toHaveCount(2);
+    ).toHaveCount(3);
     await expect(page.locator('main [data-card="featured"]')).toHaveCount(0);
-    await expect(cards).toHaveCount(5);
+    await expect(cards).toHaveCount(6);
     expect(
       await cards.evaluateAll((items) =>
         items.map((item) => item.getAttribute("data-work")),
@@ -25,6 +26,7 @@ for (const lang of ["ja", "en"]) {
     ).toEqual([
       "just-hex",
       "color-palettes",
+      "x-icon-preview",
       "svg-optimizer",
       "favicon-generator",
       "password-generator",
@@ -33,6 +35,7 @@ for (const lang of ["ja", "en"]) {
     for (const [app, path] of [
       ["just-hex", "/hex"],
       ["color-palettes", "/palette/japanese"],
+      ["x-icon-preview", "/x-icon-preview"],
     ])
       await expect(
         page.locator(`[data-work="${app}"] [data-work-link]`).first(),

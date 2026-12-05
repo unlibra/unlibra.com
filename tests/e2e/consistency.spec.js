@@ -23,6 +23,8 @@ const PAGES = [
   "/en/apps",
   ...TOOL_PAGES,
   "/hex",
+  "/x-icon-preview",
+  "/en/x-icon-preview",
   ...MARKDOWN_PAGES,
 ];
 // Just HEX is an art piece, not a tool: its title is larger (the user's
@@ -123,7 +125,10 @@ const boldTexts = (page) =>
     [...document.querySelectorAll("body *")]
       .filter(
         (e) =>
-          !e.closest("svg, script, style, template, [data-logotype]") &&
+          // DESIGN.md 9.5: the copy of X keeps X's weights.
+          !e.closest(
+            "svg, script, style, template, [data-logotype], [data-x-copy]",
+          ) &&
           [...e.childNodes].some(
             (n) => n.nodeType === Node.TEXT_NODE && n.textContent.trim(),
           ) &&

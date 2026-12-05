@@ -35,6 +35,8 @@ const typographyErrors = (page, selector = "body") =>
       ...root.querySelectorAll("*"),
     ])) {
       if (element.closest("svg, script, style, template")) continue;
+      // DESIGN.md 9.5: the copy of X keeps X's sizes.
+      if (element.closest("[data-x-copy]")) continue;
       const texts = [...element.childNodes].filter(
         (node) => node.nodeType === Node.TEXT_NODE && node.textContent.trim(),
       );
@@ -111,6 +113,13 @@ for (const width of [375, 1280]) {
           expect(await typographyErrors(page)).toEqual([]);
         });
       }
+    }
+
+    for (const path of ["/x-icon-preview", "/en/x-icon-preview"]) {
+      test(path, async ({ page }) => {
+        await open(page, path);
+        expect(await typographyErrors(page)).toEqual([]);
+      });
     }
 
     test("the SVG Optimizer and the Favicon Generator with a file", async ({

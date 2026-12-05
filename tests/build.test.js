@@ -90,6 +90,7 @@ test("A3: the English pages are under /en, the Japanese ones without a prefix", 
     "hex",
     "index.html",
     "palette",
+    "x-icon-preview",
   ]);
   assert.equal(existsSync(join(dist, "en", "privacy")), false);
   const sitemap = readDist("sitemap-0.xml");
@@ -134,6 +135,7 @@ test("A6: sitemap lists the top page, privacy, credits, donate, Just HEX, Apps, 
     "/credits",
     "/donate",
     "/hex",
+    "/x-icon-preview",
     "/apps",
     ...tools.map((tool) => `/apps/${tool}`),
   ];

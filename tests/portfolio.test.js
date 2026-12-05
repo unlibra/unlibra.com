@@ -56,12 +56,16 @@ const PHOTO_ONLY = [
 const TOOLS = ["svg-optimizer", "favicon-generator", "password-generator"];
 /**
  * The Apps in order: Just HEX (at /hex, the large card) first, the swatch
- * book (opening on its Japanese colors) next, then the tools.
+ * book (opening on its Japanese colors) next, the X icon preview (at
+ * /x-icon-preview), then the tools.
  */
-const APPS = ["just-hex", "color-palettes", ...TOOLS];
+const APPS = ["just-hex", "color-palettes", "x-icon-preview", ...TOOLS];
 const appPath = (app) =>
-  ({ "just-hex": "/hex", "color-palettes": "/palette/japanese" })[app] ??
-  `/apps/${app}`;
+  ({
+    "just-hex": "/hex",
+    "color-palettes": "/palette/japanese",
+    "x-icon-preview": "/x-icon-preview",
+  })[app] ?? `/apps/${app}`;
 
 /** The arrow since ui-revise7 8' (a path of Tabler Icons "arrow-up-right"). */
 const ARROW = 'd="M17 7l-10 10"';
@@ -236,11 +240,12 @@ test("D3: each app card shows the tool's icon, and the file is in dist/", () => 
     const imgs = card.match(/<img\s[^>]*>/g) ?? [];
     assert.equal(imgs.length, 1, `${APPS[i]}: icon count`);
     const src = attr(imgs[0], "src");
-    assert.match(
-      src,
-      new RegExp(`^/_astro/${APPS[i]}\\.[\\w-]+\\.svg$`),
-      `${APPS[i]}: icon`,
-    );
+    // The X icon preview's is its sample image, not a drawing.
+    const file =
+      APPS[i] === "x-icon-preview"
+        ? String.raw`x-icon-preview-sample-labeled\.[\w-]+\.webp`
+        : String.raw`${APPS[i]}\.[\w-]+\.svg`;
+    assert.match(src, new RegExp(`^/_astro/${file}$`), `${APPS[i]}: icon`);
     assert.ok(existsSync(join(dist, src.slice(1))), `${APPS[i]}: ${src}`);
   }
 });
@@ -266,8 +271,10 @@ test("ui-revise4 2, ui-revise6 2: the Apps cards have the former tool site's nam
   };
   for (const card of cardsOf(sectionOf("apps"))) {
     const work = attr(card, "data-work");
-    // Just HEX and the swatch book are new (not from the former tool site).
-    if (work === "just-hex" || work === "color-palettes") continue;
+    // Just HEX, the swatch book and the X icon preview are new (not from
+    // the former tool site).
+    if (["just-hex", "color-palettes", "x-icon-preview"].includes(work))
+      continue;
     const [name, description] = liblab[work];
     const title = card.match(/<span id="work-[^"]+-name">([^<]*)<\/span>/)[1];
     assert.equal(title, name, work);
@@ -611,8 +618,8 @@ test("ui-revise2 3, ui-revise4 2: the DIY Keyboards cards with a description ope
   const cards = cardsOf(top);
   // 13 since ui-revise8 4 (@i18n-tiny/react), 12 since remove-tw-palette,
   // 13 with Just HEX, 14 with the cover of DIY Keyboards, 16 with xoyo and
-  // xoyo plus, 17 with the swatch book.
-  assert.equal(cards.length, 17, "self-check of the work count");
+  // xoyo plus, 17 with the swatch book, 18 with the X icon preview.
+  assert.equal(cards.length, 18, "self-check of the work count");
   const keyboards = new Set(
     cardsOf(sectionOf("keyboards")).map((card) => attr(card, "data-work")),
   );
@@ -847,8 +854,8 @@ test("ui-revise4 2, ui-revise5 2, 6, ui-revise7 8': the actions have the up-righ
     if (more) assert.doesNotMatch(more[0], /<svg/, `${work}: more`);
   }
   // 4 Libraries since ui-revise8 4, 3 Apps since remove-tw-palette, 4 with
-  // Just HEX, 5 with the swatch book.
-  assert.equal(links, 4 * 2 + 5 + 2, "self-check: the number of actions");
+  // Just HEX, 5 with the swatch book, 6 with the X icon preview.
+  assert.equal(links, 4 * 2 + 6 + 2, "self-check: the number of actions");
 });
 
 test("ui-revise3 3: the photo cards and the list items share the title, summary, link, radius and focus classes", async () => {

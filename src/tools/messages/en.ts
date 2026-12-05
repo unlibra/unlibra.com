@@ -97,6 +97,59 @@ const en: ToolMessages = {
       generateFailed: "Failed to generate favicon.",
     },
   },
+  xIconPreview: {
+    title: "X Icon Preview",
+    description:
+      "A free tool to choose the image for your X icon and see how it looks on your profile and in the timeline, in light and dark. Adjust the position and size, and save it as an image you can upload to X as is. Your image is never sent anywhere.",
+    lead: [
+      "An icon preview with no limits. As many times as you like.",
+      "Choose the image you want as your icon, and see how it looks on your profile and in the timeline.",
+      "Once the position and size look right, save it as an image you can upload to X as is.",
+    ],
+    editorHeading: "Crop",
+    previewHeading: "How it looks on X",
+    editorLabel: "Crop area of the icon",
+    editorHint:
+      "Drag to move, scroll or pinch to zoom. You can also drop an image here.",
+    zoom: "Zoom",
+    chooseImage: "Choose image",
+    save: "Save image",
+    privacy: "Your image is never sent anywhere.",
+    theme: "X's theme",
+    light: "Light",
+    dark: "Dark",
+    profileAlt: "How it looks on an X profile",
+    nameLabel: "Name",
+    handleLabel: "Username",
+    dummy: {
+      name: "Rei Tadano",
+      handle: "sample",
+      bio: "Could live on Gong cha alone 🧋🤍\nI change my icon on a whim, a lot 🎀",
+      joined: "Joined January 2020",
+      following: "Following",
+      followers: "Followers",
+      follow: "Follow",
+      tabPosts: "Posts",
+      tabReplies: "Replies",
+      tabReposts: "Reposts",
+      tabMedia: "Media",
+      post1:
+        "Ugh, X locks you out just for changing your icon a few times in a row. That's insane.",
+      post1Time: "1h",
+      post2:
+        "Spent the whole weekend gaming 🎮 Finally beat one from my backlog!",
+      post2Time: "3h",
+      post3:
+        "Tried a new café and the milk tea was way better than I expected! Calm vibe too, so I'd love to go back ☕️",
+      post3Time: "5h",
+      post4: "so sleepy",
+      post4Time: "Dec 1",
+    },
+    errors: {
+      imageLoadFailed: "Failed to load the image.",
+      saveFailed: "Failed to save the image.",
+    },
+  },
   svgOptimizer: {
     uploadHint: "Upload SVG files (max 10MB).",
     previewPlaceholder: {

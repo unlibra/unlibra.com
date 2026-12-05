@@ -74,11 +74,13 @@ test("the build has the pages this test suite expects", () => {
       "en/credits/index.html",
       "en/donate/index.html",
       "en/hex/index.html",
+      "en/x-icon-preview/index.html",
       "en/index.html",
       "en/apps/index.html",
       ...palettes.map((palette) => `en/palette/${palette}/index.html`),
       ...tools.map((tool) => `en/apps/${tool}/index.html`),
       "hex/index.html",
+      "x-icon-preview/index.html",
       "index.html",
       "apps/index.html",
       ...tools.map((tool) => `apps/${tool}/index.html`),
@@ -305,8 +307,11 @@ test("ui-revise7 5: no text class smaller than 14px in the sources (the sizes an
   const small = /\btext-(?:xs|2xs|\[(?:\d|1[0-3])px\]|\[0?\.\d+rem\])/;
   const files = globSync("src/**/*.{astro,ts,tsx,css,md}", { cwd: root });
   assert.ok(files.length > 50, "self-check");
-  const found = files.filter((f) =>
-    small.test(readFileSync(join(root, f), "utf8")),
+  // The X icon preview copies X's screen, sizes included (DESIGN.md 9.5).
+  const copyOfX = join("src", "tools", "x-icon-preview", "x-preview.tsx");
+  assert.ok(files.includes(copyOfX), "self-check: the exception exists");
+  const found = files.filter(
+    (f) => f !== copyOfX && small.test(readFileSync(join(root, f), "utf8")),
   );
   assert.deepEqual(found, []);
   // The check finds them.

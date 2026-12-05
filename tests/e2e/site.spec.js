@@ -22,6 +22,7 @@ const BILINGUAL = [
   "/credits",
   "/donate",
   "/hex",
+  "/x-icon-preview",
   "/apps",
   ...TOOLS.map((tool) => `/apps/${tool}`),
 ];

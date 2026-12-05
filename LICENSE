@@ -103,6 +103,15 @@ BOOTH product images that show material by other creators are kept in
 src/assets/works/third-party/. They are not licensed under this LICENSE or
 any license in LICENSES/. The rights belong to their respective owners.
 
+The sample icon of the X icon preview,
+src/assets/tools/third-party/x-icon-preview-sample.webp, was made with an
+icon maker of another party.
+src/assets/tools/third-party/x-icon-preview-sample-labeled.webp is the icon
+with the word SAMPLE (src/assets/tools/x-icon-preview-sample-overlay.webp,
+which is unlibra's) put over it by scripts/generate-x-icon-preview-sample.mjs.
+The icon and the picture with it are not licensed under this LICENSE or any
+license in LICENSES/. The rights to the icon belong to its owner.
+
 Logos of other services, such as GitHub's Invertocat in
 src/components/icons/GitHubIcon.astro, the X logo drawn in
 src/components/icons/BrandXIcon.astro, the BOOTH logo in src/assets/booth.svg,
