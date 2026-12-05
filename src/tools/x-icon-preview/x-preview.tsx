@@ -1,7 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 
 import {
-  IconBookmark,
   IconCalendar,
   IconChartBar,
   IconCheck,
@@ -11,7 +10,6 @@ import {
   IconMessageCircle,
   IconRepeat,
   IconRosetteFilled,
-  IconUpload,
 } from "@/components/ui/icons";
 import { useMessages } from "@/tools/i18n";
 
@@ -135,8 +133,8 @@ export function ProfilePreview({
   const { xIconPreview: t } = useMessages();
   const d = t.dummy;
   const posts: { text: string; time: string; counts: Counts }[] = [
-    { text: d.post1, time: d.post1Time, counts: ["3", "5", "24", "1,024"] },
-    { text: d.post2, time: d.post2Time, counts: ["12", "48", "512", "8,765"] },
+    { text: d.post1, time: d.post1Time, counts: ["12", "48", "512", "8,765"] },
+    { text: d.post2, time: d.post2Time, counts: ["3", "5", "24", "1,024"] },
     { text: d.post3, time: d.post3Time, counts: ["8", "12", "86", "2,048"] },
     { text: d.post4, time: d.post4Time, counts: ["", "", "7", "156"] },
   ];
@@ -258,10 +256,10 @@ function Post({
                 {counts[i]}
               </span>
             ))}
-            <span className="flex items-center gap-3">
-              <IconBookmark className="size-[19px]" />
-              <IconUpload className="size-[19px]" />
-            </span>
+            {/* X's bookmark and share sit here (two 19px icons, 12px
+                apart). They are left out, but their room is kept so the
+                other actions stay where X puts them. */}
+            <span className="w-[50px]" />
           </div>
         </div>
       </div>

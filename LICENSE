@@ -58,7 +58,6 @@ The full text is in LICENSES/CC0-1.0.txt.
   - src/assets/tools/favicon-generator.svg
   - src/assets/tools/password-generator.svg
   - src/assets/tools/svg-optimizer.svg
-  - src/assets/tools/x-icon-preview.svg
 
 
 Tailwind CSS colors (https://tailwindcss.com)
@@ -111,7 +110,7 @@ license in LICENSES/. The rights belong to its owner.
 
 Logos of other services, such as GitHub's Invertocat in
 src/components/icons/GitHubIcon.astro, the X logo drawn in
-src/components/icons/BrandXIcon.astro, the BOOTH logo in src/assets/booth.svg,
+src/components/icons/BrandXIcon.astro and src/assets/tools/x-icon-preview.svg, the BOOTH logo in src/assets/booth.svg,
 the YouTube icon drawn in src/components/icons/BrandYouTubeIcon.astro, the
 Amazon logo drawn in src/components/icons/AmazonIcon.astro, and the npm and PyPI logos in
 src/assets/npm.svg and src/assets/pypi.svg, are trademarks of their owners and

@@ -10,7 +10,6 @@ import {
   IconArrowRight as ArrowRight,
   IconArrowUp as ArrowUp,
   IconArrowUpRight as ArrowUpRight,
-  IconBookmark as Bookmark,
   IconCalendar as Calendar,
   IconChartBar as ChartBar,
   IconCheck as Check,
@@ -34,7 +33,6 @@ import {
   IconSearch as Search,
   IconShieldCheck as ShieldCheck,
   IconSun as Sun,
-  IconUpload as Upload,
   IconX as X,
   type IconProps,
   type TablerIcon,
@@ -55,7 +53,6 @@ export const IconArrowLeft = decorative(ArrowLeft);
 export const IconArrowRight = decorative(ArrowRight);
 export const IconArrowUp = decorative(ArrowUp);
 export const IconArrowUpRight = decorative(ArrowUpRight);
-export const IconBookmark = decorative(Bookmark);
 export const IconCalendar = decorative(Calendar);
 export const IconChartBar = decorative(ChartBar);
 export const IconCheck = decorative(Check);
@@ -79,5 +76,4 @@ export const IconRosetteFilled = decorative(RosetteFilled);
 export const IconSearch = decorative(Search);
 export const IconShieldCheck = decorative(ShieldCheck);
 export const IconSun = decorative(Sun);
-export const IconUpload = decorative(Upload);
 export const IconX = decorative(X);
