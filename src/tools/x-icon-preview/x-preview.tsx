@@ -167,8 +167,7 @@ export function ProfilePreview({
           </p>
           <p className="text-(--xp-sub)">@{handle}</p>
         </div>
-        {/* The bio is left empty, but its line is kept, as on X. */}
-        <div className="h-5" />
+        <p className="whitespace-pre-line">{d.bio}</p>
         <p className="flex items-center gap-1 text-(--xp-sub)">
           <IconCalendar className="size-[18px]" />
           {d.joined}

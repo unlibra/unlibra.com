@@ -123,6 +123,7 @@ const en: ToolMessages = {
     dummy: {
       name: "Rei Tadano",
       handle: "sample",
+      bio: "Could live on Gong cha alone 🧋🤍\nI change my icon on a whim, a lot 🎀",
       joined: "Joined January 2020",
       following: "Following",
       followers: "Followers",
@@ -138,7 +139,7 @@ const en: ToolMessages = {
         "Spent the whole weekend gaming 🎮 Finally beat one from my backlog!",
       post2Time: "3h",
       post3:
-        "Tried a new café and the coffee was way better than I expected! Calm vibe too, so I'd love to go back ☕️",
+        "Tried a new café and the milk tea was way better than I expected! Calm vibe too, so I'd love to go back 🧋",
       post3Time: "5h",
       post4: "so sleepy",
       post4Time: "Dec 1",
