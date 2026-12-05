@@ -124,8 +124,7 @@ const en: ToolMessages = {
     handle: "Username",
     dummy: {
       name: "Rei Tadano",
-      handle: "tadano_rei",
-      postCount: "1,234 posts",
+      handle: "sample",
       bio: "A tool to check how your icon looks on X before you change it.",
       joined: "Joined January 2020",
       following: "Following",

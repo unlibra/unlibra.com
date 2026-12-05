@@ -1,16 +1,16 @@
 import type { CSSProperties, ReactNode } from "react";
 
 import {
-  IconArrowLeft,
   IconBookmark,
   IconCalendar,
   IconChartBar,
+  IconCheck,
   IconChevronDown,
   IconDots,
   IconHeart,
   IconMessageCircle,
   IconRepeat,
-  IconSearch,
+  IconRosetteFilled,
   IconUpload,
 } from "@/components/ui/icons";
 import { useMessages } from "@/tools/i18n";
@@ -94,6 +94,18 @@ function Avatar({
   );
 }
 
+/** The blue verified badge, next to the name. */
+function Badge({ className }: { className: string }) {
+  return (
+    <span
+      className={`relative inline-flex shrink-0 items-center justify-center align-[-0.2em] text-(--xp-accent) ${className}`}
+    >
+      <IconRosetteFilled className="size-full" />
+      <IconCheck className="absolute size-[55%] stroke-[3] text-white" />
+    </span>
+  );
+}
+
 /** A round button of the profile, such as "more" and "message". */
 function RoundButton({ children }: { children: ReactNode }) {
   return (
@@ -133,14 +145,6 @@ export function ProfilePreview({
 
   return (
     <Screen theme={theme} label={t.profileAlt}>
-      <div className="flex h-[53px] items-center gap-6 px-4">
-        <IconArrowLeft className="size-5 shrink-0" />
-        <div className="min-w-0 flex-1">
-          <p className="truncate text-xl/6 font-bold">{name}</p>
-          <p className="text-[13px]/4 text-(--xp-sub)">{d.postCount}</p>
-        </div>
-        <IconSearch className="size-5 shrink-0" />
-      </div>
       <div className="aspect-3/1 bg-(--xp-banner)" />
       <div className="flex flex-col gap-3 px-4 pb-3 [--avatar:clamp(48px,25cqw,136px)]">
         <div className="flex items-start justify-between gap-2">
@@ -161,7 +165,9 @@ export function ProfilePreview({
           </div>
         </div>
         <div>
-          <p className="text-xl/6 font-bold wrap-anywhere">{name}</p>
+          <p className="text-xl/6 font-bold wrap-anywhere">
+            {name} <Badge className="size-5" />
+          </p>
           <p className="text-(--xp-sub)">@{handle}</p>
         </div>
         <p>{d.bio}</p>
@@ -237,6 +243,7 @@ function Post({
             <div className="flex items-start justify-between gap-2">
               <p className="min-w-0 truncate">
                 <span className="font-bold">{name}</span>{" "}
+                <Badge className="size-[18px]" />{" "}
                 <span className="text-(--xp-sub)">
                   @{handle} · {time}
                 </span>

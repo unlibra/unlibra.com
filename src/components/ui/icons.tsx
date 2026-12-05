@@ -29,6 +29,7 @@ import {
   IconPlus as Plus,
   IconRefresh as Refresh,
   IconRepeat as Repeat,
+  IconRosetteFilled as RosetteFilled,
   IconSearch as Search,
   IconShieldCheck as ShieldCheck,
   IconSun as Sun,
@@ -72,6 +73,7 @@ export const IconPin = decorative(Pin);
 export const IconPlus = decorative(Plus);
 export const IconRefresh = decorative(Refresh);
 export const IconRepeat = decorative(Repeat);
+export const IconRosetteFilled = decorative(RosetteFilled);
 export const IconSearch = decorative(Search);
 export const IconShieldCheck = decorative(ShieldCheck);
 export const IconSun = decorative(Sun);

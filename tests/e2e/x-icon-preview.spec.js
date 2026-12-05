@@ -116,9 +116,9 @@ for (const locale of LOCALES) {
 
       await name.fill("Test Name");
       await handle.fill("test_user");
-      // The top bar, the profile and the five posts.
+      // The profile and the five posts.
       await expect(profile.getByText("Test Name", { exact: true })).toHaveCount(
-        7,
+        6,
       );
       await expect(profile.getByText(/@test_user\b/)).toHaveCount(6);
       await expect(profile.getByText(m.dummy.name)).toHaveCount(0);

@@ -120,8 +120,7 @@ export default {
     handle: "ユーザー名",
     dummy: {
       name: "唯野れい",
-      handle: "tadano_rei",
-      postCount: "1,234 件のポスト",
+      handle: "sample",
       bio: "アイコンを変える前に、Xでの見え方を確かめるツールです。",
       joined: "2020年1月からXを利用しています",
       following: "フォロー中",
