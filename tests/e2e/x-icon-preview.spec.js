@@ -77,17 +77,16 @@ for (const locale of LOCALES) {
       expect((await readPng(file.buffer, 200, 200)).pixel).toEqual(RED);
     });
 
-    test("the previews switch between X's light and dark", async ({ page }) => {
+    test("the preview switches between X's light and dark", async ({
+      page,
+    }) => {
       const profile = page.getByRole("img", { name: m.profileAlt });
-      const timeline = page.getByRole("img", { name: m.timelineAlt });
       await expect(profile).toBeVisible();
-      await expect(timeline).toBeVisible();
       const background = (locator) =>
         locator.evaluate((el) => getComputedStyle(el).backgroundColor);
 
       await page.getByRole("button", { name: m.dark, exact: true }).click();
       expect(await background(profile)).toBe("rgb(0, 0, 0)");
-      expect(await background(timeline)).toBe("rgb(0, 0, 0)");
       await page.getByRole("button", { name: m.light, exact: true }).click();
       expect(await background(profile)).toBe("rgb(255, 255, 255)");
       await expect(
@@ -98,9 +97,9 @@ for (const locale of LOCALES) {
       expect(
         await profile.evaluate((el) => getComputedStyle(el).fontFamily),
       ).toMatch(/^"Segoe UI"/);
-      // The type checks leave out only these two copies.
-      await expect(page.locator("[data-x-copy]")).toHaveCount(2);
-      await expect(page.locator('[data-x-copy][role="img"]')).toHaveCount(2);
+      // The type checks leave out only this copy.
+      await expect(page.locator("[data-x-copy]")).toHaveCount(1);
+      await expect(page.locator('[data-x-copy][role="img"]')).toHaveCount(1);
     });
 
     test("the sample is shown in circles until an image is chosen", async ({
@@ -111,8 +110,8 @@ for (const locale of LOCALES) {
         avatars.evaluateAll((els) =>
           els.map((el) => el.querySelector("img").getAttribute("src")),
         );
-      // The profile's icon, its post, and the three posts of the timeline.
-      await expect(avatars).toHaveCount(5);
+      // The profile's icon and its five posts.
+      await expect(avatars).toHaveCount(6);
       for (const avatar of await avatars.all()) {
         expect(
           await avatar.evaluate((el) => getComputedStyle(el).overflow),

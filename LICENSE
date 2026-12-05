@@ -104,6 +104,11 @@ BOOTH product images that show material by other creators are kept in
 src/assets/works/third-party/. They are not licensed under this LICENSE or
 any license in LICENSES/. The rights belong to their respective owners.
 
+The sample icon of the X icon preview,
+src/assets/tools/third-party/x-icon-preview-sample.webp, was made with an
+icon maker of another party. It is not licensed under this LICENSE or any
+license in LICENSES/. The rights belong to its owner.
+
 Logos of other services, such as GitHub's Invertocat in
 src/components/icons/GitHubIcon.astro, the X logo drawn in
 src/components/icons/BrandXIcon.astro, the BOOTH logo in src/assets/booth.svg,

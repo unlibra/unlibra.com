@@ -43,7 +43,7 @@ export default {
     "x-icon-preview": {
       name: "Xアイコンプレビュー",
       description:
-        "Xのアイコンを、変える前に切り抜いて確かめられる無料ツール。拡大縮小と位置を調整し、プロフィールとタイムラインでの見え方をライト・ダークの両方で確認できます。\n400×400pxのPNGで保存でき、画像はブラウザの外に送信されません。",
+        "Xのアイコンを、変える前に切り抜いて確かめられる無料ツール。拡大縮小と位置を調整し、プロフィールとポストでの見え方をライト・ダークの両方で確認できます。\n400×400pxのPNGで保存でき、画像はブラウザの外に送信されません。",
     },
   },
   passwordGenerator: {
@@ -115,30 +115,40 @@ export default {
     theme: "表示",
     light: "ライト",
     dark: "ダーク",
-    profile: "プロフィール",
-    timeline: "タイムライン",
     profileAlt: "Xのプロフィールでの見え方",
-    timelineAlt: "Xのタイムラインでの見え方",
     dummy: {
       name: "あなたの名前",
       handle: "your_id",
+      postCount: "1,234 件のポスト",
       bio: "アイコンを新しくしました。",
       joined: "2020年1月からXを利用しています",
       following: "フォロー中",
       followers: "フォロワー",
-      mention: "@ポスト",
       follow: "フォロー",
       tabPosts: "ポスト",
       tabReplies: "返信",
+      tabReposts: "リポスト",
       tabMedia: "メディア",
-      post1: "新しいアイコンにしました。",
-      post1Time: "2分",
+      pinned: "固定",
+      post1:
+        "はじめまして！イラストとゲームのことをゆるく投稿しています。気軽にフォローしてね🎮",
+      post1Time: "11月26日",
       post2:
         "クソッ、最近のXってアイコン連続で変えるだけでロックされて、マジでクレイジーだわ。",
       post2Time: "1時間",
-      post3:
+      post3: "洗濯しよ",
+      post3Time: "3時間",
+      quote: {
+        name: "お天気ちゃん",
+        handle: "tenki_chan",
+        text: "今日は一日中晴れの予報です。洗濯物がよく乾きそう☀️",
+        time: "5時間",
+      },
+      post4:
         "新しいカフェに行ってみたんですけど、コーヒーが想像以上に美味しかったです！雰囲気も落ち着いていて、また行きたいな～☕️",
-      post3Time: "5時間",
+      post4Time: "5時間",
+      post5: "ねむい",
+      post5Time: "12月1日",
     },
     errors: {
       imageLoadFailed: "画像の読み込みに失敗しました",

@@ -25,6 +25,7 @@ import {
   IconMessageCircle as MessageCircle,
   IconMoon as Moon,
   IconPhoto as Photo,
+  IconPin as Pin,
   IconPlus as Plus,
   IconRefresh as Refresh,
   IconRepeat as Repeat,
@@ -67,6 +68,7 @@ export const IconInfoCircle = decorative(InfoCircle);
 export const IconMessageCircle = decorative(MessageCircle);
 export const IconMoon = decorative(Moon);
 export const IconPhoto = decorative(Photo);
+export const IconPin = decorative(Pin);
 export const IconPlus = decorative(Plus);
 export const IconRefresh = decorative(Refresh);
 export const IconRepeat = decorative(Repeat);

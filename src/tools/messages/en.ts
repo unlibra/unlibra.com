@@ -48,7 +48,7 @@ const en: ToolMessages = {
     "x-icon-preview": {
       name: "X Icon Preview",
       description:
-        "A free tool that lets you crop and check your X profile picture before you change it. Zoom and move the image, and see how it looks on your profile and in the timeline, in both light and dark.\nIt saves a 400×400px PNG, and your image never leaves your browser.",
+        "A free tool that lets you crop and check your X profile picture before you change it. Zoom and move the image, and see how it looks on your profile and in your posts, in both light and dark.\nIt saves a 400×400px PNG, and your image never leaves your browser.",
     },
   },
   passwordGenerator: {
@@ -119,30 +119,40 @@ const en: ToolMessages = {
     theme: "Theme",
     light: "Light",
     dark: "Dark",
-    profile: "Profile",
-    timeline: "Timeline",
     profileAlt: "How it looks on an X profile",
-    timelineAlt: "How it looks in the X timeline",
     dummy: {
       name: "Your Name",
       handle: "your_id",
+      postCount: "1,234 posts",
       bio: "New profile picture!",
       joined: "Joined January 2020",
       following: "Following",
       followers: "Followers",
-      mention: "Mention",
       follow: "Follow",
       tabPosts: "Posts",
       tabReplies: "Replies",
+      tabReposts: "Reposts",
       tabMedia: "Media",
-      post1: "Changed my profile picture.",
-      post1Time: "2m",
+      pinned: "Pinned",
+      post1:
+        "Hi there! I post about drawing and games, nothing too serious. Feel free to follow 🎮",
+      post1Time: "Nov 26",
       post2:
         "Ugh, X locks you out just for changing your icon a few times in a row. That's insane.",
       post2Time: "1h",
-      post3:
+      post3: "laundry day then",
+      post3Time: "3h",
+      quote: {
+        name: "Weather Chan",
+        handle: "tenki_chan",
+        text: "Sunny all day today. Perfect weather for drying your laundry ☀️",
+        time: "5h",
+      },
+      post4:
         "Tried a new café and the coffee was way better than I expected! Calm vibe too, so I'd love to go back ☕️",
-      post3Time: "5h",
+      post4Time: "5h",
+      post5: "so sleepy",
+      post5Time: "Dec 1",
     },
     errors: {
       imageLoadFailed: "Failed to load the image.",

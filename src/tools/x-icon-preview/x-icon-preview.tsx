@@ -42,7 +42,7 @@ import {
 import type { Picture } from "./cropped-image";
 import { IconEditor } from "./icon-editor";
 import { renderIcon } from "./render";
-import { ProfilePreview, TimelinePreview, type XTheme } from "./x-preview";
+import { ProfilePreview, type XTheme } from "./x-preview";
 
 const ACCEPTED_IMAGE_TYPES =
   "image/png, image/jpeg, image/webp, image/svg+xml, image/gif, image/avif, image/tiff, image/bmp";
@@ -272,30 +272,10 @@ function XIconPreview({ sample }: { sample: Picture }) {
               ))}
             </div>
           </div>
-          <PreviewSection title={t.profile}>
-            <ProfilePreview picture={picture} crop={crop} theme={theme} />
-          </PreviewSection>
-          <PreviewSection title={t.timeline}>
-            <TimelinePreview picture={picture} crop={crop} theme={theme} />
-          </PreviewSection>
+          <ProfilePreview picture={picture} crop={crop} theme={theme} />
         </div>
       </div>
     </FullPageDropZone>
-  );
-}
-
-function PreviewSection({
-  title,
-  children,
-}: {
-  title: string;
-  children: ReactNode;
-}) {
-  return (
-    <section className="space-y-2">
-      <h3 className="text-base font-semibold">{title}</h3>
-      {children}
-    </section>
   );
 }
 

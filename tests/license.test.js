@@ -248,6 +248,23 @@ test("ui-revise3 (user): the BOOTH image with other creators' material is in the
   );
 });
 
+test("the sample icon made with another party's icon maker is excluded by section 3 (user)", () => {
+  const dir = "src/assets/tools/third-party";
+  assert.deepEqual(readdirSync(join(root, dir)), [
+    "x-icon-preview-sample.webp",
+  ]);
+  const text = section(3).replace(/\s+/g, " ");
+  assert.match(text, new RegExp(`${dir}/x-icon-preview-sample\\.webp`));
+  for (const n of [1, 2, 4]) {
+    assert.doesNotMatch(section(n), /tools\/third-party/, `section ${n}`);
+  }
+  // The page uses the file from there.
+  assert.match(
+    read("src/components/apps/ToolPage.astro"),
+    /from "@\/assets\/tools\/third-party\/x-icon-preview-sample\.webp"/,
+  );
+});
+
 test("F3: LICENSES/MIT.txt is the MIT License for unlibra", () => {
   const { copyright, body } = splitCopyright(read("LICENSES/MIT.txt"));
   assert.equal(copyright, "Copyright (c) 2025 unlibra");
