@@ -1,8 +1,8 @@
 /*
  * The zoom slider in the editor's band below the frame, as X's own editor
  * draws it: a thin light line over the dimmed image, with no colored fill.
- * The knob is white with the site's primary outline, as the site's sliders. The input is 44px high, the whole of it a target
- * (DESIGN.md 5.4).
+ * The knob is white with the site's primary outline, as the site's sliders.
+ * The band around the input takes the pointer (zoom-slider.tsx).
  */
 input[type="range"].xp-zoom {
   height: 44px;

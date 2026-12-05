@@ -87,6 +87,22 @@ export function IconEditor({
     return () => editor.removeEventListener("wheel", onWheel);
   }, [imageSize, setCrop]);
 
+  // Safari on iPhone may still scroll or zoom the page under touch-action:
+  // none, and then cancels the pointers. Cancelling the touches and its
+  // gesture events keeps a drag and a pinch on the image.
+  useEffect(() => {
+    const editor = frameRef.current?.parentElement;
+    if (!editor) return;
+    const prevent = (e: Event) => e.preventDefault();
+    const events = ["touchstart", "touchmove", "gesturestart", "gesturechange"];
+    for (const type of events) {
+      editor.addEventListener(type, prevent, { passive: false });
+    }
+    return () => {
+      for (const type of events) editor.removeEventListener(type, prevent);
+    };
+  }, []);
+
   const onPointerDown = (e: PointerEvent<HTMLDivElement>) => {
     e.currentTarget.setPointerCapture(e.pointerId);
     pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });

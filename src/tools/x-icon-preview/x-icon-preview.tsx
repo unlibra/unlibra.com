@@ -1,5 +1,3 @@
-import "./zoom-slider.css";
-
 import {
   useCallback,
   useEffect,
@@ -34,6 +32,7 @@ import { iconFileName } from "./file-name";
 import { IconEditor } from "./icon-editor";
 import { renderIcon } from "./render";
 import { ProfilePreview, type XTheme } from "./x-preview";
+import { ZoomSlider } from "./zoom-slider";
 
 const ACCEPTED_IMAGE_TYPES =
   "image/png, image/jpeg, image/webp, image/svg+xml, image/gif, image/avif, image/tiff, image/bmp";
@@ -185,19 +184,14 @@ function XIconPreview({ sample }: { sample: Picture }) {
             crop={crop}
             setCrop={setCrop}
             footer={
-              <input
-                type="range"
-                aria-label={t.zoom}
-                aria-valuetext={`${zoomPercent}%`}
+              <ZoomSlider
+                label={t.zoom}
                 min={MIN_ZOOM * 100}
                 max={MAX_ZOOM * 100}
                 value={zoomPercent}
-                onChange={(e) =>
-                  setCrop((c) =>
-                    zoomCrop(imageSize, c, Number(e.target.value) / 100),
-                  )
+                onChange={(value) =>
+                  setCrop((c) => zoomCrop(imageSize, c, value / 100))
                 }
-                className="xp-zoom w-full cursor-pointer outline-hidden"
               />
             }
           />
