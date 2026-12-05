@@ -1,7 +1,8 @@
 /*
  * The zoom slider in the editor's band below the frame, as X's own editor
  * draws it: a thin light line over the dimmed image, with no colored fill.
- * The knob is white with the site's primary outline, as the site's sliders.
+ * The knob is white with no outline: the image under the band is dimmed, so
+ * even a white image shows it.
  * The band around the input takes the pointer (zoom-slider.tsx).
  */
 input[type="range"].xp-zoom {
@@ -31,7 +32,6 @@ input[type="range"].xp-zoom::-webkit-slider-thumb {
   margin-top: -8.5px;
   width: 20px;
   height: 20px;
-  border: 2px solid var(--color-primary);
   border-radius: 50%;
   background: #fff;
   box-shadow: 0 1px 3px rgb(0 0 0 / 0.4);
@@ -41,7 +41,6 @@ input[type="range"].xp-zoom::-webkit-slider-thumb {
 input[type="range"].xp-zoom::-moz-range-thumb {
   width: 20px;
   height: 20px;
-  border: 2px solid var(--color-primary);
   border-radius: 50%;
   background: #fff;
   box-shadow: 0 1px 3px rgb(0 0 0 / 0.4);
