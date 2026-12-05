@@ -89,3 +89,27 @@ test("the saved square is the part inside the frame", () => {
   // At zoom 2 the frame spans half of the 800px height: 400 image pixels.
   assert.deepEqual(sourceRect(landscape, crop), { x: 400, y: 200, side: 400 });
 });
+
+test("the saved file is named after the chosen file and the time of saving", async () => {
+  const { iconFileName } =
+    await import("../src/tools/x-icon-preview/file-name.ts");
+  // Month, day, hour, minute and second, each in two digits.
+  const at = new Date(2026, 0, 5, 9, 3, 7);
+  assert.equal(iconFileName("selfie.jpg", at), "selfie-x-icon-0105090307.png");
+  assert.equal(
+    iconFileName("photo.final.png", new Date(2026, 11, 25, 23, 59, 58)),
+    "photo.final-x-icon-1225235958.png",
+  );
+  // Characters Windows does not allow become "_"; long names are cut.
+  assert.equal(
+    iconFileName(String.raw`a:b*c?"d<e>f|g\h/i.png`, at),
+    "a_b_c__d_e_f_g_h_i-x-icon-0105090307.png",
+  );
+  assert.equal(
+    iconFileName(`${"x".repeat(80)}.png`, at),
+    `${"x".repeat(50)}-x-icon-0105090307.png`,
+  );
+  // Without a usable name, it starts with "x-icon".
+  assert.equal(iconFileName("", at), "x-icon-0105090307.png");
+  assert.equal(iconFileName(".png", at), "x-icon-0105090307.png");
+});

@@ -30,6 +30,7 @@ import { ToolRoot } from "@/tools/tool-root";
 
 import { MAX_ZOOM, MIN_ZOOM, initialCrop, zoomCrop, type Crop } from "./crop";
 import type { Picture } from "./cropped-image";
+import { iconFileName } from "./file-name";
 import { IconEditor } from "./icon-editor";
 import { renderIcon } from "./render";
 import { ProfilePreview, type XTheme } from "./x-preview";
@@ -37,8 +38,6 @@ import { ProfilePreview, type XTheme } from "./x-preview";
 const ACCEPTED_IMAGE_TYPES =
   "image/png, image/jpeg, image/webp, image/svg+xml, image/gif, image/avif, image/tiff, image/bmp";
 const HEIC_TYPES = "image/heic, image/heif";
-
-const DOWNLOAD_NAME = "x-icon.png";
 
 /** X's limits on the length of a display name and a username. */
 const NAME_MAX_LENGTH = 50;
@@ -73,7 +72,12 @@ export default function XIconPreviewIsland({
 }
 
 /** A chosen image. The sample is `null`: it is shown, but not saved. */
-type Loaded = { image: HTMLImageElement; picture: Picture } | null;
+type Loaded = {
+  image: HTMLImageElement;
+  picture: Picture;
+  /** The chosen file's name, for the saved file's. */
+  name: string;
+} | null;
 
 function XIconPreview({ sample }: { sample: Picture }) {
   const { common, xIconPreview: t } = useMessages();
@@ -124,6 +128,7 @@ function XIconPreview({ sample }: { sample: Picture }) {
         setLoaded({
           image,
           picture: { src: URL.createObjectURL(file), size },
+          name: file.name,
         });
         setCrop(initialCrop(size));
       } catch (err) {
@@ -148,7 +153,10 @@ function XIconPreview({ sample }: { sample: Picture }) {
     if (!loaded) return;
     setIsSaving(true);
     try {
-      downloadBlob(await renderIcon(loaded.image, crop), DOWNLOAD_NAME);
+      downloadBlob(
+        await renderIcon(loaded.image, crop),
+        iconFileName(loaded.name, new Date()),
+      );
     } catch (err) {
       toast.error(t.errors.saveFailed);
       console.error(err);
