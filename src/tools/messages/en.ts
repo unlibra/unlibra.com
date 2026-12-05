@@ -119,6 +119,7 @@ const en: ToolMessages = {
     light: "Light",
     dark: "Dark",
     profileAlt: "How it looks on an X profile",
+    previewLoading: "Preparing the preview",
     nameLabel: "Name",
     handleLabel: "Username",
     dummy: {

@@ -14,6 +14,7 @@ import {
   IconPhoto,
   IconSun,
 } from "@/components/ui/icons";
+import { Spinner } from "@/components/ui/spinner";
 import { useToast } from "@/components/ui/toast";
 import { useIsDark } from "@/components/ui/use-is-dark";
 import { useMessages } from "@/tools/i18n";
@@ -94,6 +95,9 @@ function XIconPreview({ sample }: { sample: Picture }) {
   const handleId = useId();
   const [isSaving, setIsSaving] = useState(false);
   const [isHeicSupport, setIsHeicSupport] = useState(false);
+  // The site's theme is known only once mounted (useIsDark). Until then the
+  // preview waits, so it does not flash in the light theme.
+  const [isMounted, setIsMounted] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const theme: XTheme = chosenTheme ?? (isDark ? "dark" : "light");
@@ -102,6 +106,7 @@ function XIconPreview({ sample }: { sample: Picture }) {
 
   useEffect(() => {
     setIsHeicSupport(getHeicSupport());
+    setIsMounted(true);
   }, []);
 
   // The object URL lives as long as its image is shown.
@@ -290,21 +295,29 @@ function XIconPreview({ sample }: { sample: Picture }) {
           <h2 id={previewHeadingId} className="sr-only">
             {t.previewHeading}
           </h2>
-          <ProfilePreview
-            onAvatarClick={() => fileInputRef.current?.click()}
-            picture={picture}
-            crop={crop}
-            theme={theme}
-            name={name}
-            handle={handle}
-          />
+          {/* Laid out while it waits, so nothing below it moves. */}
+          <div className={isMounted ? undefined : "invisible"}>
+            <ProfilePreview
+              onAvatarClick={() => fileInputRef.current?.click()}
+              picture={picture}
+              crop={crop}
+              theme={theme}
+              name={name}
+              handle={handle}
+            />
+          </div>
+          {!isMounted && (
+            <div className="absolute inset-0 flex justify-center rounded-lg border border-gray-200 bg-gray-50 pt-24 max-sm:rounded-none max-sm:border-x-0 dark:border-gray-700 dark:bg-white/5">
+              <Spinner label={t.previewLoading} />
+            </div>
+          )}
           {/* Over the preview's header image, outside the copy of X (which
               is one image for assistive technology). Each button is 32px
               high; ::before makes its target 44px (DESIGN.md 5.4). */}
           <div
             role="group"
             aria-label={t.theme}
-            className="absolute top-3 right-3 flex rounded-full bg-black/50 p-0.5 backdrop-blur-sm"
+            className={`absolute top-3 right-3 flex rounded-full bg-black/50 p-0.5 backdrop-blur-sm ${isMounted ? "" : "invisible"}`}
           >
             {(
               [

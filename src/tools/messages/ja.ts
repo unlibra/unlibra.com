@@ -114,6 +114,7 @@ export default {
     light: "ライト",
     dark: "ダーク",
     profileAlt: "Xのプロフィールでの見え方",
+    previewLoading: "プレビューを準備中",
     nameLabel: "名前",
     handleLabel: "ユーザー名",
     dummy: {
