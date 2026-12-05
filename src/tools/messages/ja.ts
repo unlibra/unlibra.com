@@ -123,7 +123,7 @@ export default {
       joined: "2020年1月からXを利用しています",
       following: "フォロー中",
       followers: "フォロワー",
-      follow: "フォロー",
+      follow: "フォローする",
       tabPosts: "ポスト",
       tabReplies: "返信",
       tabReposts: "リポスト",
