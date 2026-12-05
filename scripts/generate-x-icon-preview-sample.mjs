@@ -7,8 +7,8 @@
 //
 //   npm run generate:x-icon-preview-sample
 //
-// The icon and the overlay are another party's (LICENSE, section 3); both
-// are kept as they are, and the output is kept beside them.
+// The icon is another party's (LICENSE, section 3), so the output, which
+// has it, is kept beside it. The icon and the overlay are kept as they are.
 import { writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -19,7 +19,8 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const dir = "src/assets/tools/third-party";
 
 const SAMPLE = `${dir}/x-icon-preview-sample.webp`;
-const OVERLAY = `${dir}/x-icon-preview-sample-overlay.webp`;
+/** The word SAMPLE, unlibra's own, so it is not in third-party/. */
+const OVERLAY = "src/assets/tools/x-icon-preview-sample-overlay.webp";
 /** The picture, imported by the page and by src/config/works.ts. */
 export const OUTPUT = `${dir}/x-icon-preview-sample-labeled.webp`;
 

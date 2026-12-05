@@ -250,12 +250,8 @@ test("ui-revise3 (user): the BOOTH image with other creators' material is in the
 
 test("the sample icon made with another party's icon maker is excluded by section 3 (user)", () => {
   const dir = "src/assets/tools/third-party";
-  // The icon, the word SAMPLE, and the two put together.
-  const files = [
-    "x-icon-preview-sample",
-    "x-icon-preview-sample-labeled",
-    "x-icon-preview-sample-overlay",
-  ];
+  // The icon and the icon with the word SAMPLE (unlibra's, kept outside).
+  const files = ["x-icon-preview-sample", "x-icon-preview-sample-labeled"];
   assert.deepEqual(
     readdirSync(join(root, dir)).sort(),
     files.map((file) => `${file}.webp`).sort(),

@@ -106,12 +106,11 @@ any license in LICENSES/. The rights belong to their respective owners.
 The sample icon of the X icon preview,
 src/assets/tools/third-party/x-icon-preview-sample.webp, was made with an
 icon maker of another party.
-src/assets/tools/third-party/x-icon-preview-sample-overlay.webp is the word
-SAMPLE that goes over it, and
-src/assets/tools/third-party/x-icon-preview-sample-labeled.webp is the two
-put together by scripts/generate-x-icon-preview-sample.mjs. They are not
-licensed under this LICENSE or any license in LICENSES/. The rights belong
-to their owner.
+src/assets/tools/third-party/x-icon-preview-sample-labeled.webp is the icon
+with the word SAMPLE (src/assets/tools/x-icon-preview-sample-overlay.webp,
+which is unlibra's) put over it by scripts/generate-x-icon-preview-sample.mjs.
+The icon and the picture with it are not licensed under this LICENSE or any
+license in LICENSES/. The rights to the icon belong to its owner.
 
 Logos of other services, such as GitHub's Invertocat in
 src/components/icons/GitHubIcon.astro, the X logo drawn in
