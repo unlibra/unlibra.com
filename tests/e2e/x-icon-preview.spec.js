@@ -106,6 +106,32 @@ for (const locale of LOCALES) {
       expect((await readPng(file.buffer, 30, 30)).pixel).toEqual(RED);
     });
 
+    test("a click on the profile's icon chooses an image", async ({ page }) => {
+      const profile = page.getByRole("img", { name: m.profileAlt });
+      const avatar = page
+        .getByRole("button", { name: m.chooseImage, exact: true })
+        .last();
+      // The button lies over the profile's icon.
+      const icon = await profile
+        .locator(".rounded-full:has(> img)")
+        .first()
+        .boundingBox();
+      const button = await avatar.boundingBox();
+      expect(
+        Math.abs(button.x + button.width / 2 - (icon.x + icon.width / 2)),
+      ).toBeLessThan(1);
+      expect(
+        Math.abs(button.y + button.height / 2 - (icon.y + icon.height / 2)),
+      ).toBeLessThan(1);
+
+      const [chooser] = await Promise.all([
+        page.waitForEvent("filechooser"),
+        avatar.click(),
+      ]);
+      await chooser.setFiles(await wideImage());
+      await expect(downloadButton(page)).toBeEnabled();
+    });
+
     test("an image dropped on the page is chosen", async ({ page }) => {
       await dropFile(page, await wideImage(), t.common.dropToUpload);
       await expect(downloadButton(page)).toBeEnabled();

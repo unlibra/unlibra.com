@@ -46,8 +46,8 @@ const HANDLE_MAX_LENGTH = 15;
 
 /** A text field: the box around the input, with a ring on focus. */
 const TEXT_FIELD =
-  "dark:bg-atom-one-dark-light focus-within:ring-primary flex items-center gap-1 rounded-lg border border-gray-300 bg-white px-3 py-2 text-base transition-colors focus-within:border-transparent focus-within:ring-2 dark:border-gray-600";
-const TEXT_INPUT = "min-w-0 flex-1 bg-transparent outline-hidden";
+  "dark:bg-atom-one-dark-light focus-within:ring-primary flex overflow-hidden rounded-lg border border-gray-300 bg-white text-base transition-colors focus-within:border-transparent focus-within:ring-2 dark:border-gray-600";
+const TEXT_INPUT = "min-w-0 flex-1 bg-transparent px-3 py-2 outline-hidden";
 
 /** The two buttons under the editor, 48px high and the same width. */
 const ACTION_BUTTON =
@@ -257,9 +257,10 @@ function XIconPreview({ sample }: { sample: Picture }) {
                 {t.handleLabel}
               </label>
               <span className={TEXT_FIELD}>
+                {/* Not part of the input: set apart on a gray ground. */}
                 <span
                   aria-hidden="true"
-                  className="text-gray-600 dark:text-gray-400"
+                  className="flex items-center border-r border-gray-300 bg-gray-100 px-3 text-gray-600 select-none dark:border-gray-600 dark:bg-white/10 dark:text-gray-400"
                 >
                   @
                 </span>
@@ -284,6 +285,7 @@ function XIconPreview({ sample }: { sample: Picture }) {
             {t.previewHeading}
           </h2>
           <ProfilePreview
+            onAvatarClick={() => fileInputRef.current?.click()}
             picture={picture}
             crop={crop}
             theme={theme}

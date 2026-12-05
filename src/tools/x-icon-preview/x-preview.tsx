@@ -8,6 +8,7 @@ import {
   IconDots,
   IconHeart,
   IconMessageCircle,
+  IconPhoto,
   IconRepeat,
   IconRosetteFilled,
 } from "@/components/ui/icons";
@@ -49,26 +50,40 @@ const themes: Record<XTheme, Record<string, string>> = {
 const X_FONT =
   '"Segoe UI", Meiryo, system-ui, -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif';
 
-/** The frame of the preview: X's colors and font, read as one image. */
+/**
+ * The profile avatar's side, on X: a quarter of the column, 48px to 136px.
+ * The copy and the button over it both use it.
+ */
+const AVATAR = "[--avatar:clamp(48px,25cqw,136px)]";
+
+/**
+ * The frame of the preview: X's colors and font, read as one image. The
+ * `overlay` lies over it, outside the image, so it can be operated.
+ */
 function Screen({
   theme,
   label,
+  overlay,
   children,
 }: {
   theme: XTheme;
   label: string;
+  overlay: ReactNode;
   children: ReactNode;
 }) {
   return (
-    <div
-      role="img"
-      aria-label={label}
-      // The site's type checks leave this copy of X out (DESIGN.md 9.5).
-      data-x-copy
-      className="@container overflow-hidden rounded-lg border border-gray-200 bg-(--xp-bg) text-[15px]/5 text-(--xp-text) dark:border-gray-700"
-      style={{ ...themes[theme], fontFamily: X_FONT } as CSSProperties}
-    >
-      {children}
+    <div className={`@container relative ${AVATAR}`}>
+      <div
+        role="img"
+        aria-label={label}
+        // The site's type checks leave this copy of X out (DESIGN.md 9.5).
+        data-x-copy
+        className="overflow-hidden rounded-lg border border-gray-200 bg-(--xp-bg) text-[15px]/5 text-(--xp-text) dark:border-gray-700"
+        style={{ ...themes[theme], fontFamily: X_FONT } as CSSProperties}
+      >
+        {children}
+      </div>
+      {overlay}
     </div>
   );
 }
@@ -123,12 +138,15 @@ export function ProfilePreview({
   theme,
   name,
   handle,
+  onAvatarClick,
 }: {
   picture: Picture;
   crop: Crop;
   theme: XTheme;
   name: string;
   handle: string;
+  /** A click on the profile's icon: choosing an image. */
+  onAvatarClick: () => void;
 }) {
   const { xIconPreview: t } = useMessages();
   const d = t.dummy;
@@ -141,9 +159,27 @@ export function ProfilePreview({
   const tabs = [d.tabPosts, d.tabReplies, d.tabReposts, d.tabMedia];
 
   return (
-    <Screen theme={theme} label={t.profileAlt}>
+    <Screen
+      theme={theme}
+      label={t.profileAlt}
+      overlay={
+        // Over the icon: 1px of border, 16px of padding, and the icon's
+        // upper half over the 3:1 header.
+        <button
+          type="button"
+          aria-label={t.chooseImage}
+          title={t.chooseImage}
+          onClick={onAvatarClick}
+          className="group focus-visible:outline-primary absolute top-[calc(1px+(100cqw-2px)/3-var(--avatar)/2)] left-[17px] flex size-(--avatar) cursor-pointer items-center justify-center rounded-full outline-hidden focus-visible:outline-2 focus-visible:outline-offset-2"
+        >
+          <span className="flex size-full items-center justify-center rounded-full text-white transition-colors group-hover:bg-black/40 group-focus-visible:bg-black/40">
+            <IconPhoto className="size-[30%] opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100" />
+          </span>
+        </button>
+      }
+    >
       <div className="aspect-3/1 bg-(--xp-banner)" />
-      <div className="flex flex-col gap-3 px-4 pb-3 [--avatar:clamp(48px,25cqw,136px)]">
+      <div className="flex flex-col gap-3 px-4 pb-3">
         <div className="flex items-start justify-between gap-2">
           {/* As on X: the avatar's upper half lies over the header. */}
           <div className="-mt-[calc(var(--avatar)/2)] size-(--avatar) shrink-0 rounded-full border-4 border-(--xp-bg) bg-(--xp-bg)">
