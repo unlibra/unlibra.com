@@ -103,7 +103,7 @@ const en: ToolMessages = {
       "A free tool to choose the image for your X icon and see how it looks on your profile and in your posts, in light and dark. Adjust the position and size, and save it as a 400×400px PNG. Your image never leaves your browser.",
     lead: [
       "Choose the image you want as your icon, and see how it looks on your X profile and in your posts.",
-      "Once the position and size look right, save it as a 400×400px PNG.",
+      "Once the position and size look right, save it as a 400×400px PNG that you can upload to X as is.",
     ],
     editorHeading: "Crop",
     previewHeading: "How it looks on X",
@@ -113,7 +113,7 @@ const en: ToolMessages = {
     zoom: "Zoom",
     chooseImage: "Choose image",
     save: "Save",
-    privacy: "Your image never leaves your browser.",
+    privacy: "Your image is never sent anywhere.",
     history: "History",
     historyItem: "History {n}",
     theme: "X's theme",

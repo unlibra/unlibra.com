@@ -23,11 +23,11 @@ const KEY_ZOOM = 1.1;
 const WHEEL_ZOOM = 0.002;
 
 /**
- * Where the frame sits in the editor, in percent of the editor's side on
- * each edge. The image outside the frame stays visible, dimmed. The band
- * below the frame is wider: it holds the `footer` (the zoom slider).
+ * Where the frame sits in the editor, in percent of the editor's side, the
+ * same on every edge. The image outside the frame stays visible, dimmed.
+ * The band below the frame holds the `footer` (the zoom slider).
  */
-const FRAME_INSET = { top: 8, right: 12, bottom: 16, left: 12 };
+const FRAME_INSET = { top: 12, right: 12, bottom: 12, left: 12 };
 
 type Point = { x: number; y: number };
 

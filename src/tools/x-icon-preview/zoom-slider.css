@@ -1,7 +1,7 @@
 /*
  * The zoom slider in the editor's band below the frame, as X's own editor
- * draws it: a thin light line and a white knob over the dimmed image, with
- * no colored fill. The input is 44px high, the whole of it a target
+ * draws it: a thin light line over the dimmed image, with no colored fill.
+ * The knob is white with the site's primary outline, as the site's sliders. The input is 44px high, the whole of it a target
  * (DESIGN.md 5.4).
  */
 input[type="range"].xp-zoom {
@@ -31,7 +31,7 @@ input[type="range"].xp-zoom::-webkit-slider-thumb {
   margin-top: -8.5px;
   width: 20px;
   height: 20px;
-  border: 0;
+  border: 2px solid var(--color-primary);
   border-radius: 50%;
   background: #fff;
   box-shadow: 0 1px 3px rgb(0 0 0 / 0.4);
@@ -41,7 +41,7 @@ input[type="range"].xp-zoom::-webkit-slider-thumb {
 input[type="range"].xp-zoom::-moz-range-thumb {
   width: 20px;
   height: 20px;
-  border: 0;
+  border: 2px solid var(--color-primary);
   border-radius: 50%;
   background: #fff;
   box-shadow: 0 1px 3px rgb(0 0 0 / 0.4);
@@ -49,9 +49,11 @@ input[type="range"].xp-zoom::-moz-range-thumb {
 }
 
 input[type="range"].xp-zoom:focus-visible::-webkit-slider-thumb {
-  box-shadow: 0 0 0 4px rgb(255 255 255 / 0.4);
+  box-shadow: 0 0 0 4px
+    color-mix(in srgb, var(--color-primary) 40%, transparent);
 }
 
 input[type="range"].xp-zoom:focus-visible::-moz-range-thumb {
-  box-shadow: 0 0 0 4px rgb(255 255 255 / 0.4);
+  box-shadow: 0 0 0 4px
+    color-mix(in srgb, var(--color-primary) 40%, transparent);
 }

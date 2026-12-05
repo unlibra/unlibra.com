@@ -374,11 +374,12 @@ function XIconPreview({ sample }: { sample: Picture }) {
             handle={handle}
           />
           {/* Over the preview's header image, outside the copy of X (which
-              is one image for assistive technology). */}
+              is one image for assistive technology). Each button is 32px
+              high; ::before makes its target 44px (DESIGN.md 5.4). */}
           <div
             role="group"
             aria-label={t.theme}
-            className="absolute top-3 right-3 flex rounded-full bg-black/50 p-1 backdrop-blur-sm"
+            className="absolute top-3 right-3 flex rounded-full bg-black/50 p-0.5 backdrop-blur-sm"
           >
             {(
               [
@@ -393,9 +394,9 @@ function XIconPreview({ sample }: { sample: Picture }) {
                 aria-label={t[value]}
                 title={t[value]}
                 onClick={() => setChosenTheme(value)}
-                className="flex size-11 items-center justify-center rounded-full text-white outline-hidden transition-colors hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-white aria-pressed:bg-white aria-pressed:text-gray-900"
+                className="relative flex h-8 w-11 items-center justify-center rounded-full text-white outline-hidden transition-colors before:absolute before:inset-x-0 before:-inset-y-1.5 hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-white aria-pressed:bg-white aria-pressed:text-gray-900"
               >
-                <Icon className="size-5" />
+                <Icon className="size-[18px]" />
               </button>
             ))}
           </div>
