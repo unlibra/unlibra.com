@@ -79,7 +79,7 @@ function Screen({
         aria-label={label}
         // The site's type checks leave this copy of X out (DESIGN.md 9.5).
         data-x-copy
-        className="overflow-hidden rounded-lg border border-gray-200 bg-(--xp-bg) text-[15px]/5 text-(--xp-text) max-sm:rounded-none max-sm:border-x-0 dark:border-gray-700"
+        className="overflow-hidden rounded-2xl border border-gray-200 bg-(--xp-bg) text-[15px]/5 text-(--xp-text) max-sm:rounded-none max-sm:border-x-0 dark:border-gray-700"
         style={{ ...themes[theme], fontFamily: X_FONT } as CSSProperties}
       >
         {children}

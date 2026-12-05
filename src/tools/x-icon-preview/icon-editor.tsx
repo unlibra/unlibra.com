@@ -168,7 +168,7 @@ export function IconEditor({
       <div className="relative mx-auto w-full max-w-sm">
         {/* Only the frame takes pointers: on a phone the editor fills the
             screen's width, and the band around the frame scrolls the page. */}
-        <div className="relative aspect-square w-full overflow-hidden rounded-lg bg-gray-900 select-none">
+        <div className="bg-atom-one-dark-light relative aspect-square w-full overflow-hidden rounded-2xl select-none">
           <div
             ref={frameRef}
             role="application"

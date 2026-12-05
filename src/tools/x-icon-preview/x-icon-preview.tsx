@@ -307,7 +307,7 @@ function XIconPreview({ sample }: { sample: Picture }) {
             />
           </div>
           {!isMounted && (
-            <div className="absolute inset-0 flex justify-center rounded-lg border border-gray-200 bg-gray-50 pt-24 max-sm:rounded-none max-sm:border-x-0 dark:border-gray-700 dark:bg-white/5">
+            <div className="absolute inset-0 flex justify-center rounded-2xl border border-gray-200 bg-gray-50 pt-24 max-sm:rounded-none max-sm:border-x-0 dark:border-gray-700 dark:bg-white/5">
               <Spinner label={t.previewLoading} />
             </div>
           )}
