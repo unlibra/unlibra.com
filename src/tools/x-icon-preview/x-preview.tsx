@@ -135,11 +135,10 @@ export function ProfilePreview({
   const { xIconPreview: t } = useMessages();
   const d = t.dummy;
   const posts: { text: string; time: string; counts: Counts }[] = [
-    { text: d.post1, time: d.post1Time, counts: ["2", "", "18", "402"] },
-    { text: d.post2, time: d.post2Time, counts: ["3", "5", "24", "1,024"] },
-    { text: d.post3, time: d.post3Time, counts: ["12", "48", "512", "8,765"] },
-    { text: d.post4, time: d.post4Time, counts: ["8", "12", "86", "2,048"] },
-    { text: d.post5, time: d.post5Time, counts: ["", "", "7", "156"] },
+    { text: d.post1, time: d.post1Time, counts: ["3", "5", "24", "1,024"] },
+    { text: d.post2, time: d.post2Time, counts: ["12", "48", "512", "8,765"] },
+    { text: d.post3, time: d.post3Time, counts: ["8", "12", "86", "2,048"] },
+    { text: d.post4, time: d.post4Time, counts: ["", "", "7", "156"] },
   ];
   const tabs = [d.tabPosts, d.tabReplies, d.tabReposts, d.tabMedia];
 

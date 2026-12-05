@@ -130,18 +130,16 @@ export default {
       tabReplies: "返信",
       tabReposts: "リポスト",
       tabMedia: "メディア",
-      post1: "今日は一日中晴れ。洗濯物がよく乾きそう☀️",
-      post1Time: "2分",
-      post2:
+      post1:
         "クソッ、最近のXってアイコン連続で変えるだけでロックされて、マジでクレイジーだわ。",
-      post2Time: "1時間",
-      post3: "週末はずっとゲームしてた🎮 積んでたやつ、やっと1本クリア！",
-      post3Time: "3時間",
-      post4:
+      post1Time: "1時間",
+      post2: "週末はずっとゲームしてた🎮 積んでたやつ、やっと1本クリア！",
+      post2Time: "3時間",
+      post3:
         "新しいカフェに行ってみたんですけど、コーヒーが想像以上に美味しかったです！雰囲気も落ち着いていて、また行きたいな～☕️",
-      post4Time: "5時間",
-      post5: "ねむい",
-      post5Time: "12月1日",
+      post3Time: "5時間",
+      post4: "ねむい",
+      post4Time: "12月1日",
     },
     errors: {
       imageLoadFailed: "画像の読み込みに失敗しました",

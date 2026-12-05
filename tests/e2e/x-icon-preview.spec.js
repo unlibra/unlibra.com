@@ -116,11 +116,11 @@ for (const locale of LOCALES) {
 
       await name.fill("Test Name");
       await handle.fill("test_user");
-      // The profile and the five posts.
+      // The profile and the four posts.
       await expect(profile.getByText("Test Name", { exact: true })).toHaveCount(
-        6,
+        5,
       );
-      await expect(profile.getByText(/@test_user\b/)).toHaveCount(6);
+      await expect(profile.getByText(/@test_user\b/)).toHaveCount(5);
       await expect(profile.getByText(m.dummy.name)).toHaveCount(0);
     });
 
@@ -132,8 +132,8 @@ for (const locale of LOCALES) {
         avatars.evaluateAll((els) =>
           els.map((el) => el.querySelector("img").getAttribute("src")),
         );
-      // The profile's icon and its five posts.
-      await expect(avatars).toHaveCount(6);
+      // The profile's icon and its four posts.
+      await expect(avatars).toHaveCount(5);
       for (const avatar of await avatars.all()) {
         expect(
           await avatar.evaluate((el) => getComputedStyle(el).overflow),

@@ -134,19 +134,17 @@ const en: ToolMessages = {
       tabReplies: "Replies",
       tabReposts: "Reposts",
       tabMedia: "Media",
-      post1: "Sunny all day today. Perfect weather for drying laundry ☀️",
-      post1Time: "2m",
-      post2:
+      post1:
         "Ugh, X locks you out just for changing your icon a few times in a row. That's insane.",
-      post2Time: "1h",
-      post3:
+      post1Time: "1h",
+      post2:
         "Spent the whole weekend gaming 🎮 Finally beat one from my backlog!",
-      post3Time: "3h",
-      post4:
+      post2Time: "3h",
+      post3:
         "Tried a new café and the coffee was way better than I expected! Calm vibe too, so I'd love to go back ☕️",
-      post4Time: "5h",
-      post5: "so sleepy",
-      post5Time: "Dec 1",
+      post3Time: "5h",
+      post4: "so sleepy",
+      post4Time: "Dec 1",
     },
     errors: {
       imageLoadFailed: "Failed to load the image.",
