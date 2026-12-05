@@ -243,7 +243,7 @@ test("D3: each app card shows the tool's icon, and the file is in dist/", () => 
     // The X icon preview's is its sample image, not a drawing.
     const file =
       APPS[i] === "x-icon-preview"
-        ? String.raw`x-icon-preview-sample-labeled\.[\w-]+\.webp`
+        ? String.raw`x-icon-preview-sample\.[\w-]+\.webp`
         : String.raw`${APPS[i]}\.[\w-]+\.svg`;
     assert.match(src, new RegExp(`^/_astro/${file}$`), `${APPS[i]}: icon`);
     assert.ok(existsSync(join(dist, src.slice(1))), `${APPS[i]}: ${src}`);
