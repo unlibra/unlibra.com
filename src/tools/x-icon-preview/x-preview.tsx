@@ -9,7 +9,6 @@ import {
   IconDots,
   IconHeart,
   IconMessageCircle,
-  IconPin,
   IconRepeat,
   IconSearch,
   IconUpload,
@@ -107,40 +106,26 @@ function RoundButton({ children }: { children: ReactNode }) {
 /** Counts of replies, reposts, likes and views; an empty one is not shown. */
 type Counts = readonly [string, string, string, string];
 
-type Quote = { name: string; handle: string; text: string; time: string };
-
 /** The profile as another user sees it, with the user's posts below. */
 export function ProfilePreview({
   picture,
   crop,
   theme,
+  name,
+  handle,
 }: {
   picture: Picture;
   crop: Crop;
   theme: XTheme;
+  name: string;
+  handle: string;
 }) {
   const { xIconPreview: t } = useMessages();
   const d = t.dummy;
-  const posts: {
-    text: string;
-    time: string;
-    counts: Counts;
-    pinned?: boolean;
-    quote?: Quote;
-  }[] = [
-    {
-      text: d.post1,
-      time: d.post1Time,
-      counts: ["12", "48", "512", "8,765"],
-      pinned: true,
-    },
+  const posts: { text: string; time: string; counts: Counts }[] = [
+    { text: d.post1, time: d.post1Time, counts: ["2", "", "18", "402"] },
     { text: d.post2, time: d.post2Time, counts: ["3", "5", "24", "1,024"] },
-    {
-      text: d.post3,
-      time: d.post3Time,
-      counts: ["1", "", "9", "310"],
-      quote: d.quote,
-    },
+    { text: d.post3, time: d.post3Time, counts: ["12", "48", "512", "8,765"] },
     { text: d.post4, time: d.post4Time, counts: ["8", "12", "86", "2,048"] },
     { text: d.post5, time: d.post5Time, counts: ["", "", "7", "156"] },
   ];
@@ -151,7 +136,7 @@ export function ProfilePreview({
       <div className="flex h-[53px] items-center gap-6 px-4">
         <IconArrowLeft className="size-5 shrink-0" />
         <div className="min-w-0 flex-1">
-          <p className="truncate text-xl/6 font-bold">{d.name}</p>
+          <p className="truncate text-xl/6 font-bold">{name}</p>
           <p className="text-[13px]/4 text-(--xp-sub)">{d.postCount}</p>
         </div>
         <IconSearch className="size-5 shrink-0" />
@@ -176,8 +161,8 @@ export function ProfilePreview({
           </div>
         </div>
         <div>
-          <p className="text-xl/6 font-bold">{d.name}</p>
-          <p className="text-(--xp-sub)">@{d.handle}</p>
+          <p className="text-xl/6 font-bold wrap-anywhere">{name}</p>
+          <p className="text-(--xp-sub)">@{handle}</p>
         </div>
         <p>{d.bio}</p>
         <p className="flex items-center gap-1 text-(--xp-sub)">
@@ -216,6 +201,8 @@ export function ProfilePreview({
           key={post.time + post.text}
           picture={picture}
           crop={crop}
+          name={name}
+          handle={handle}
           {...post}
         />
       ))}
@@ -226,61 +213,37 @@ export function ProfilePreview({
 function Post({
   picture,
   crop,
+  name,
+  handle,
   text,
   time,
   counts,
-  pinned = false,
-  quote,
 }: {
   picture: Picture;
   crop: Crop;
+  name: string;
+  handle: string;
   text: string;
   time: string;
   counts: Counts;
-  pinned?: boolean;
-  quote?: Quote;
 }) {
-  const { xIconPreview: t } = useMessages();
-  const d = t.dummy;
   const actions = [IconMessageCircle, IconRepeat, IconHeart, IconChartBar];
   return (
     <div className="border-b border-(--xp-divider) px-4 py-3 last:border-b-0">
-      {pinned && (
-        <p className="mb-1 flex items-center gap-2 text-[13px]/4 font-bold text-(--xp-sub)">
-          <span className="flex w-10 justify-end">
-            <IconPin className="size-4" />
-          </span>
-          {d.pinned}
-        </p>
-      )}
       <div className="flex gap-2">
         <Avatar picture={picture} crop={crop} className="size-10" />
         <div className="flex min-w-0 flex-1 flex-col gap-3">
           <div className="flex flex-col gap-0.5">
             <div className="flex items-start justify-between gap-2">
               <p className="min-w-0 truncate">
-                <span className="font-bold">{d.name}</span>{" "}
+                <span className="font-bold">{name}</span>{" "}
                 <span className="text-(--xp-sub)">
-                  @{d.handle} · {time}
+                  @{handle} · {time}
                 </span>
               </p>
               <IconDots className="size-4 shrink-0 text-(--xp-sub)" />
             </div>
             <p>{text}</p>
-            {quote && (
-              <div className="mt-2 flex flex-col gap-1 rounded-2xl border border-(--xp-border) px-3 py-2.5">
-                <p className="flex min-w-0 items-center gap-1">
-                  <span className="size-5 shrink-0 rounded-full bg-(--xp-blank)" />
-                  <span className="truncate">
-                    <span className="font-bold">{quote.name}</span>{" "}
-                    <span className="text-(--xp-sub)">
-                      @{quote.handle} · {quote.time}
-                    </span>
-                  </span>
-                </p>
-                <p>{quote.text}</p>
-              </div>
-            )}
           </div>
           <div className="flex items-center justify-between text-[13px]/4 text-(--xp-sub)">
             {actions.map((Icon, i) => (

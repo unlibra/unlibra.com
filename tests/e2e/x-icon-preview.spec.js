@@ -102,6 +102,28 @@ for (const locale of LOCALES) {
       await expect(page.locator('[data-x-copy][role="img"]')).toHaveCount(1);
     });
 
+    test("the name and the username are shown where X shows them", async ({
+      page,
+    }) => {
+      const profile = page.getByRole("img", { name: m.profileAlt });
+      const name = page.getByLabel(m.name, { exact: true });
+      const handle = page.getByLabel(m.handle, { exact: true });
+      await expect(name).toHaveValue(m.dummy.name);
+      await expect(handle).toHaveValue(m.dummy.handle);
+      // X's limits: 50 characters for a name, 15 for a username.
+      await expect(name).toHaveAttribute("maxlength", "50");
+      await expect(handle).toHaveAttribute("maxlength", "15");
+
+      await name.fill("Test Name");
+      await handle.fill("test_user");
+      // The top bar, the profile and the five posts.
+      await expect(profile.getByText("Test Name", { exact: true })).toHaveCount(
+        7,
+      );
+      await expect(profile.getByText(/@test_user\b/)).toHaveCount(6);
+      await expect(profile.getByText(m.dummy.name)).toHaveCount(0);
+    });
+
     test("the sample is shown in circles until an image is chosen", async ({
       page,
     }) => {

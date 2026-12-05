@@ -120,11 +120,13 @@ const en: ToolMessages = {
     light: "Light",
     dark: "Dark",
     profileAlt: "How it looks on an X profile",
+    name: "Name",
+    handle: "Username",
     dummy: {
-      name: "Your Name",
-      handle: "your_id",
+      name: "Rei Tadano",
+      handle: "tadano_rei",
       postCount: "1,234 posts",
-      bio: "New profile picture!",
+      bio: "A tool to check how your icon looks on X before you change it.",
       joined: "Joined January 2020",
       following: "Following",
       followers: "Followers",
@@ -133,21 +135,14 @@ const en: ToolMessages = {
       tabReplies: "Replies",
       tabReposts: "Reposts",
       tabMedia: "Media",
-      pinned: "Pinned",
-      post1:
-        "Hi there! I post about drawing and games, nothing too serious. Feel free to follow 🎮",
-      post1Time: "Nov 26",
+      post1: "Sunny all day today. Perfect weather for drying laundry ☀️",
+      post1Time: "2m",
       post2:
         "Ugh, X locks you out just for changing your icon a few times in a row. That's insane.",
       post2Time: "1h",
-      post3: "laundry day then",
+      post3:
+        "Spent the whole weekend gaming 🎮 Finally beat one from my backlog!",
       post3Time: "3h",
-      quote: {
-        name: "Weather Chan",
-        handle: "tenki_chan",
-        text: "Sunny all day today. Perfect weather for drying your laundry ☀️",
-        time: "5h",
-      },
       post4:
         "Tried a new café and the coffee was way better than I expected! Calm vibe too, so I'd love to go back ☕️",
       post4Time: "5h",

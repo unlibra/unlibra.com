@@ -1,6 +1,7 @@
 import {
   useCallback,
   useEffect,
+  useId,
   useRef,
   useState,
   type ChangeEvent,
@@ -53,6 +54,15 @@ const BUTTON_STEP = 0.02;
 
 const DOWNLOAD_NAME = "x-icon.png";
 
+/** X's limits on the length of a display name and a username. */
+const NAME_MAX_LENGTH = 50;
+const HANDLE_MAX_LENGTH = 15;
+
+/** A text field: the box around the input, with a ring on focus. */
+const TEXT_FIELD =
+  "dark:bg-atom-one-dark-light focus-within:ring-primary flex items-center gap-1 rounded-lg border border-gray-300 bg-white px-3 py-2 text-base transition-colors focus-within:border-transparent focus-within:ring-2 dark:border-gray-600";
+const TEXT_INPUT = "min-w-0 flex-1 bg-transparent outline-hidden";
+
 /** Island entry: the tool body of the X icon preview page. */
 export default function XIconPreviewIsland({
   locale,
@@ -82,6 +92,10 @@ function XIconPreview({ sample }: { sample: Picture }) {
   const [crop, setCrop] = useState<Crop>(() => initialCrop(sample.size));
   // Follows the site's theme until a theme is chosen here.
   const [chosenTheme, setChosenTheme] = useState<XTheme | null>(null);
+  const [name, setName] = useState(t.dummy.name);
+  const [handle, setHandle] = useState(t.dummy.handle);
+  const nameId = useId();
+  const handleId = useId();
   const [isSaving, setIsSaving] = useState(false);
   const [isHeicSupport, setIsHeicSupport] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -272,7 +286,54 @@ function XIconPreview({ sample }: { sample: Picture }) {
               ))}
             </div>
           </div>
-          <ProfilePreview picture={picture} crop={crop} theme={theme} />
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div className="space-y-2">
+              <label htmlFor={nameId} className="block text-base font-medium">
+                {t.name}
+              </label>
+              <span className={TEXT_FIELD}>
+                <input
+                  id={nameId}
+                  type="text"
+                  value={name}
+                  maxLength={NAME_MAX_LENGTH}
+                  onChange={(e) => setName(e.target.value)}
+                  className={TEXT_INPUT}
+                />
+              </span>
+            </div>
+            <div className="space-y-2">
+              <label htmlFor={handleId} className="block text-base font-medium">
+                {t.handle}
+              </label>
+              <span className={TEXT_FIELD}>
+                <span
+                  aria-hidden="true"
+                  className="text-gray-600 dark:text-gray-400"
+                >
+                  @
+                </span>
+                <input
+                  id={handleId}
+                  type="text"
+                  value={handle}
+                  maxLength={HANDLE_MAX_LENGTH}
+                  autoCapitalize="none"
+                  autoComplete="off"
+                  spellCheck={false}
+                  onChange={(e) => setHandle(e.target.value)}
+                  className={TEXT_INPUT}
+                />
+              </span>
+            </div>
+          </div>
+          <ProfilePreview
+            picture={picture}
+            crop={crop}
+            theme={theme}
+            name={name}
+            handle={handle}
+          />
         </div>
       </div>
     </FullPageDropZone>
