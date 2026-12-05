@@ -107,6 +107,24 @@ for (const locale of LOCALES) {
       expect((await readPng(file.buffer, 30, 30)).pixel).toEqual(RED);
     });
 
+    test("the band around the frame leaves the page to scroll", async ({
+      page,
+    }) => {
+      const slider = page.getByRole("slider", { name: m.zoom, exact: true });
+      const frame = await editor(page).boundingBox();
+      const band = [frame.x - 10, frame.y + frame.height / 2];
+      expect(
+        await page.evaluate(
+          ([x, y]) =>
+            getComputedStyle(document.elementFromPoint(x, y)).touchAction,
+          band,
+        ),
+      ).toBe("auto");
+      await page.mouse.move(...band);
+      await page.mouse.wheel(0, -100);
+      await expect(slider).toHaveValue("100");
+    });
+
     test("a click on the profile's icon chooses an image", async ({ page }) => {
       const profile = page.getByRole("img", { name: m.profileAlt });
       const avatar = page
