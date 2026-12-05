@@ -271,7 +271,12 @@ function Post({
   return (
     <div className="border-b border-(--xp-divider) px-4 py-3 last:border-b-0">
       <div className="flex gap-2">
-        <Avatar picture={picture} crop={crop} className="size-10" />
+        {/* 40px as on x.com; 44px on phones, as X's iPhone app draws it. */}
+        <Avatar
+          picture={picture}
+          crop={crop}
+          className="size-10 max-sm:size-11"
+        />
         <div className="flex min-w-0 flex-1 flex-col gap-3">
           <div className="flex flex-col gap-0.5">
             <div className="flex items-start justify-between gap-2">
