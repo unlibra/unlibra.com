@@ -18,6 +18,7 @@
     "generate:logotype": "node scripts/generate-logotype.mjs",
     "generate:just-hex-icon": "node scripts/generate-just-hex-icon.mjs",
     "generate:just-hex-ogp": "node scripts/generate-just-hex-ogp.mjs",
+    "generate:x-icon-preview-icon": "node scripts/generate-x-icon-preview-icon.mjs",
     "test:e2e": "astro build && playwright test",
     "check:prod": "node scripts/check-prod.mjs"
   },

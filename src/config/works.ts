@@ -12,7 +12,7 @@ import npmImg from "@/assets/npm.svg";
 import pypiImg from "@/assets/pypi.svg";
 import justHexIcon from "@/assets/tools/just-hex.svg";
 import colorPalettesIcon from "@/assets/tools/color-palettes.svg";
-import xIconPreviewIcon from "@/assets/tools/x-icon-preview.svg";
+import xIconPreviewIcon from "@/assets/tools/third-party/x-icon-preview-icon.webp";
 import { paths, type SitePath } from "@/config/site";
 import { toolIcons, toolPath } from "@/config/tools";
 import type messages from "@/messages/ja";
