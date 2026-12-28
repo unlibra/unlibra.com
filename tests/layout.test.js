@@ -6,6 +6,7 @@ import { existsSync, globSync, readFileSync } from "node:fs";
 import { dirname, join, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import vm from "node:vm";
+import { parseFragment } from "parse5";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const dist = join(root, "dist");
@@ -488,6 +489,12 @@ test("i18n: every other page is in both languages, Japanese without a prefix and
   }
 });
 
+function textOutsideSvg(node) {
+  if (node.nodeName === "svg") return "";
+  if (node.nodeName === "#text") return node.value;
+  return node.childNodes?.map(textOutsideSvg).join("") ?? "";
+}
+
 test("i18n: the globe opens a menu linking to both translations of this page", async () => {
   const { localeNames, layoutMessages } =
     await import("../src/messages/layout.ts");
@@ -497,7 +504,9 @@ test("i18n: the globe opens a menu linking to both translations of this page", a
       const file = self === "/" ? "index.html" : self.slice(1) + "/index.html";
       const html = readDist(file);
       const header = sectionOf(html, "header");
-      assert.ok(!hrefs(header).includes("https://github.com/unlibra"), file);
+      for (const href of hrefs(header)) {
+        assert.notEqual(href, "https://github.com/unlibra", file);
+      }
       const buttons = [
         ...header.matchAll(
           /<button\s[^>]*data-language-switch[^>]*>[\s\S]*?<\/button>/g,
@@ -513,14 +522,7 @@ test("i18n: the globe opens a menu linking to both translations of this page", a
       assert.equal(attr(button, "aria-expanded"), "false", file);
       assert.equal(attr(button, "aria-controls"), "language-menu", file);
       assert.match(button, /<svg/, file);
-      assert.equal(
-        button
-          .replace(/<svg[\s\S]*?<\/svg>/g, "")
-          .replace(/<[^>]*>/g, "")
-          .trim(),
-        "",
-        file,
-      );
+      assert.equal(textOutsideSvg(parseFragment(button)).trim(), "", file);
       assert.match(header, /<div[^>]*id="language-menu"[^>]*hidden/, file);
       const links = [
         ...header.matchAll(/<a\s[^>]*data-language-option[^>]*>[\s\S]*?<\/a>/g),
@@ -538,7 +540,7 @@ test("i18n: the globe opens a menu linking to both translations of this page", a
           file,
         );
         assert.equal(
-          link.replace(/<[^>]*>/g, "").trim(),
+          textOutsideSvg(parseFragment(link)).trim(),
           localeNames[target],
           file,
         );
