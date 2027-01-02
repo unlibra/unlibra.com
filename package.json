@@ -40,7 +40,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
-    "@fontsource/line-seed-jp": "^5.3.3",
+    "@fontsource/line-seed-jp": "^6.0.0",
     "@playwright/test": "^1.66.1",
     "@tabler/icons": "3.49.0",
     "@typescript-eslint/parser": "^8.77.0",
